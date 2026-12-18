@@ -4,6 +4,7 @@ import { boxCounts } from '../core/srs.js';
 import { isResumable, remaining } from '../core/session.js';
 import { diffDays, toDay } from '../core/dates.js';
 import { getExtra, canKeepGoing, addBlock } from './blocks.js';
+import { secondsByDay, streak, dailyProgress } from '../core/progress.js';
 
 const BANDS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
 const LATER = [
@@ -21,6 +22,9 @@ export async function todayScreen(ctx) {
   const extra = await getExtra(ctx, today);
   const plan = planVocabSession(content.cards, states, today, settings, extra);
   const cd = examCountdown(today, settings.examDay);
+  const byDay = secondsByDay(await ctx.store.getAll('log'));
+  const day = dailyProgress(byDay, today, settings.dailyGoalMinutes);
+  const run = streak(byDay, today);
 
   const eyebrow = !cd ? 'Today'
     : cd.phase === 'past' ? 'Today · exam date has passed'
@@ -42,6 +46,8 @@ export async function todayScreen(ctx) {
     h('div', { class: 'bar' },
       h('p', { class: 'eyebrow' }, eyebrow),
       h('button', { class: 'link', onclick: () => ctx.go('settings') }, 'Settings')),
+
+    todayProgress(day, run),
 
     h('div', { style: 'display:grid;gap:.375rem' },
       h('h1', { class: 'title', 'data-focus': '' }, hasWork ? `${minutes}-minute plan` : 'Done for today'),
@@ -126,4 +132,24 @@ function goalPanel(ctx, cd) {
 function formatDay(day) {
   const [y, m, d] = day.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+const FLAME = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c.4 2.2-1.6 3.4-2.6 5A4.6 4.6 0 008 14.5a4.5 4.5 0 004.5-4.6c0-1.9-1-3.1-1.8-4-.1 1.1-.6 1.9-1.4 2.3C9.6 5.8 9.4 3.3 8 1.5z"/></svg>';
+
+/** Small daily-goal ring + streak, shown under the top bar. */
+function todayProgress(day, run) {
+  const R = 15, C = 2 * Math.PI * R;
+  const ring = h('span', { class: `day-ring${day.done ? ' done' : ''}`, 'aria-hidden': 'true' });
+  ring.innerHTML = `<svg viewBox="0 0 36 36"><circle class="trk" cx="18" cy="18" r="${R}"/>`
+    + `<circle class="val" cx="18" cy="18" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - day.fraction)}"/></svg>`
+    + (day.done ? '<svg class="tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>' : '');
+  const flame = h('span', { class: `streak${run.todayCounts ? ' lit' : ''}`, 'aria-label': `${plural(run.days, 'day', 'days')} in a row` });
+  flame.innerHTML = FLAME;
+  flame.append(h('b', {}, String(run.days)));
+  return h('div', { class: 'today-progress' },
+    ring,
+    h('div', { class: 'day-text' },
+      h('b', {}, `${day.minutes} of ${day.goalMinutes} min today`),
+      h('span', {}, day.done ? 'Daily goal reached' : `${day.goalMinutes - day.minutes} min to go`)),
+    flame);
 }

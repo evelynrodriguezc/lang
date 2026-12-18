@@ -2,7 +2,7 @@
 // When you change any file, bump VERSION so phones download the new copy.
 // `npm test` fails if a file is missing from PRECACHE.
 
-const VERSION = '0.2.1';
+const VERSION = '0.3.0';
 const CACHE = `lang-${VERSION}`;
 
 const PRECACHE = [
@@ -20,6 +20,7 @@ const PRECACHE = [
   'src/core/content.js',
   'src/core/dates.js',
   'src/core/planner.js',
+  'src/core/progress.js',
   'src/core/session.js',
   'src/core/settings.js',
   'src/core/srs.js',

@@ -9,6 +9,7 @@ export const DEFAULT_SETTINGS = {
   goals: { overall: 4.5, reading: 4.5, listening: 4.5, writing: 4.5, speaking: 4.5 },
   newPerDay: DEFAULT_LIMITS.newPerDay,
   sessionMinutes: 7,
+  dailyGoalMinutes: 30,     // 15 | 30 | 45 | 60
   lastBackup: null,        // ISO timestamp
   palette: 'classic',      // classic | earth | neon
 };
@@ -25,6 +26,7 @@ export function normalizeSettings(saved = {}) {
   for (const k of Object.keys(s.goals)) if (BAND(saved.goals?.[k])) s.goals[k] = saved.goals[k];
   if (Number.isInteger(saved.newPerDay) && saved.newPerDay >= 0 && saved.newPerDay <= 50) s.newPerDay = saved.newPerDay;
   if ([5, 7, 10, 15].includes(saved.sessionMinutes)) s.sessionMinutes = saved.sessionMinutes;
+  if ([15, 30, 45, 60].includes(saved.dailyGoalMinutes)) s.dailyGoalMinutes = saved.dailyGoalMinutes;
   if (typeof saved.lastBackup === 'string') s.lastBackup = saved.lastBackup;
   if (PALETTES.includes(saved.palette)) s.palette = saved.palette;
   return s;

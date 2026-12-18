@@ -148,6 +148,23 @@ p { margin: 0; }
 }
 .link:active { opacity: .5; transform: none; }
 
+/* ---------- daily progress + streak ---------- */
+.today-progress { display: flex; align-items: center; gap: .75rem; margin-top: -.5rem; }
+.day-ring { position: relative; width: 2.25rem; height: 2.25rem; flex: none; }
+.day-ring svg { width: 100%; height: 100%; }
+.day-ring circle { fill: none; stroke-width: 4; }
+.day-ring .trk { stroke: var(--surface-2); }
+.day-ring .val { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .6s var(--ease); }
+.day-ring.done .val { stroke: var(--ok); }
+.day-ring .tick { position: absolute; inset: 25%; width: 50%; height: 50%; fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.day-text { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+.day-text b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.day-text span { font-size: .85rem; color: var(--ink2); }
+.streak { display: inline-flex; align-items: center; gap: .25rem; padding: .3rem .65rem .3rem .5rem; border-radius: 999px; background: var(--surface); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.streak svg { width: 1rem; height: 1rem; fill: currentColor; }
+.streak.lit { color: #E8590C; }
+.streak b { font-weight: 700; color: var(--ink); }
+
 /* ---------- plan list ---------- */
 .plan { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .plan li {

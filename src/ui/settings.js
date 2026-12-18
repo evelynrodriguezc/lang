@@ -53,6 +53,17 @@ export async function settingsScreen(ctx) {
       },
     }, `${m}′`)));
 
+  // --- daily goal
+  const goalSeg = h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'goal-label' },
+    [15, 30, 45, 60].map((m) => h('button', {
+      type: 'button', 'aria-pressed': String(s.dailyGoalMinutes === m),
+      onclick: (e) => {
+        goalSeg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        e.currentTarget.setAttribute('aria-pressed', 'true');
+        save({ dailyGoalMinutes: m });
+      },
+    }, `${m} min`)));
+
   // --- color palette
   const PALETTE_INFO = [
     { id: 'classic', name: 'Classic' },
@@ -181,6 +192,7 @@ export async function settingsScreen(ctx) {
       [
         cell('New cards per day', 'new-per-day', newInput),
         h('div', { class: 'cell stack' }, h('span', { id: 'len-label' }, 'Session length'), seg),
+        h('div', { class: 'cell stack' }, h('span', { id: 'goal-label' }, 'Daily goal'), goalSeg),
       ]),
 
     group('Backup', 'g-backup',

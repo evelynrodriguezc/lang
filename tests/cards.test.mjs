@@ -96,3 +96,9 @@ test('planVocabSession: extra blocks raise the new-card limit', () => {
   assert.equal(planVocabSession(many, new Map(), '2027-01-10', base).fresh, 5);
   assert.equal(planVocabSession(many, new Map(), '2027-01-10', base, 10).fresh, 15);
 });
+
+test('normalizeSettings: daily goal accepts 15/30/45/60 only', () => {
+  assert.equal(normalizeSettings({}).dailyGoalMinutes, 30);
+  assert.equal(normalizeSettings({ dailyGoalMinutes: 60 }).dailyGoalMinutes, 60);
+  assert.equal(normalizeSettings({ dailyGoalMinutes: 20 }).dailyGoalMinutes, 30);
+});
