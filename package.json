@@ -1,0 +1,16 @@
+{
+  "name": "lang",
+  "version": "0.2.1",
+  "private": true,
+  "description": "PWA personal para preparar el TOEFL iBT (formato 2026), sin conexión.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "validate": "node tools/validate-content.mjs",
+    "icons": "node tools/gen-icons.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
