@@ -121,7 +121,7 @@ export async function reviewScreen(ctx) {
       h('p', {}, e.def),
       card.type !== 'family' && e.family?.length > 0 && h('p', { class: 'small muted' },
         'Family: ', e.family.map((f) => `${f.word} (${f.pos})`).join(' · ')),
-      e.note && h('p', { class: 'note small', lang: 'es' }, e.note));
+      noteView(e));
   }
 
   function flipView(card, phase) {
@@ -312,7 +312,7 @@ export async function reviewScreen(ctx) {
         res.usedDistractor && h('p', { class: 'small' },
           h('b', { lang: 'en' }, `“${item.distractor}”`), ' was the extra tile.'),
         h('p', { class: 'small muted' }, PATTERNS[item.pattern] || item.pattern),
-        h('p', { class: 'note small', lang: 'es' }, item.note));
+        h('p', { class: 'note', lang: 'es' }, item.note));
       back.hidden = false;
       announce(res.correct ? `Correct. ${fullSentence(item.response)}` : `The answer is: ${fullSentence(item.response)}`);
       const opts = res.correct
@@ -383,4 +383,16 @@ function highlight(sentence, word) {
 /** The learner's sentence: given text with their tiles in the slots. */
 function fullFrom(parts, answer) {
   return parts.map((p) => (typeof p === 'string' ? p : answer[p] || '___')).join('');
+}
+
+/** The note under a word. False friends get a title that says what they are. */
+function noteView(e) {
+  if (!e.note) return null;
+  if ((e.tags || []).includes('falso-amigo')) {
+    return h('div', { class: 'note', lang: 'es' },
+      h('p', { class: 'note-title' }, 'Falso amigo'),
+      h('p', { class: 'small muted' }, 'Se parece a una palabra en español, pero significa otra cosa.'),
+      h('p', {}, e.note));
+  }
+  return h('p', { class: 'note', lang: 'es' }, e.note);
 }

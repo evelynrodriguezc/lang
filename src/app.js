@@ -8,7 +8,7 @@ import { reviewScreen } from './ui/review.js';
 import { settingsScreen } from './ui/settings.js';
 import { interviewScreen } from './ui/interview.js';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.5.1';
 
 const root = document.getElementById('app');
 
