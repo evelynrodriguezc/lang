@@ -6,11 +6,11 @@ import { diffDays, toDay } from '../core/dates.js';
 import { getExtra, canKeepGoing, addBlock } from './blocks.js';
 import { secondsByDay, streak, dailyProgress } from '../core/progress.js';
 import { nextInterview, doneToday } from '../core/interview.js';
+import { nextScenario, repeatDoneToday } from '../core/repeat.js';
 
 const BANDS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
 const LATER = [
   { sec: 'r', name: 'Reading', detail: 'Complete the Words, Daily Life, Academic Passage · phase 2' },
-  { sec: 's', name: 'Speaking', detail: 'Listen and Repeat · phase 3' },
   { sec: 'w', name: 'Writing', detail: 'Write an Email, Academic Discussion · phase 4' },
   { sec: 'l', name: 'Listening', detail: 'Four audio tasks · phase 5' },
 ];
@@ -27,6 +27,8 @@ export async function todayScreen(ctx) {
   const byDay = secondsByDay(log);
   const iv = content.interviews.length ? nextInterview(content.interviews, log) : null;
   const ivDone = doneToday(log, today);
+  const lr = content.repeat.length ? nextScenario(content.repeat, log) : null;
+  const lrDone = repeatDoneToday(log, today);
   const day = dailyProgress(byDay, today, settings.dailyGoalMinutes);
   const run = streak(byDay, today);
 
@@ -81,15 +83,11 @@ export async function todayScreen(ctx) {
         : canKeepGoing(ctx, today, extra)
           ? h('button', { class: 'primary', onclick: () => addBlock(ctx, today) }, 'Keep going · another block')
           : h('button', { class: 'primary', disabled: true }, 'All caught up')),
-    iv && h('div', { style: 'display:grid;gap:.5rem' },
+    (iv || lr) && h('div', { style: 'display:grid;gap:.5rem' },
       h('h2', { class: 'eyebrow', id: 'speak-h' }, 'Speaking'),
       h('ul', { class: 'plan', 'aria-labelledby': 'speak-h' },
-        h('li', { dataset: { sec: 's' } },
-          h('span', { class: 'name' }, 'Take an Interview'),
-          h('span', { class: 'min' }, ivDone ? '✓' : '4′'),
-          h('span', { class: 'detail' }, ivDone ? 'Done today · another one is optional' : `4 questions · ${iv.topic}`))),
-      h('button', { class: ivDone ? 'btn' : 'primary secondary', onclick: () => ctx.go('interview') },
-        ivDone ? 'Another interview' : 'Start interview')),
+        lr && speakItem(ctx, 'repeat', 'Listen and Repeat', lrDone, `7 sentences · ${lr.topic}`, 3),
+        iv && speakItem(ctx, 'interview', 'Take an Interview', ivDone, `4 questions · ${iv.topic}`, 4))),
     h('div', { style: 'display:grid;gap:.5rem' },
       h('h2', { class: 'eyebrow', id: 'later-h' }, 'Coming soon'),
       h('ul', { class: 'plan later', 'aria-labelledby': 'later-h' },
@@ -169,4 +167,14 @@ function todayProgress(day, run) {
       h('b', {}, `${day.minutes} of ${day.goalMinutes} min today`),
       h('span', {}, day.done ? 'Daily goal reached' : `${day.goalMinutes - day.minutes} min to go`)),
     flame);
+}
+
+/** A Speaking activity: tap the row to start it. */
+function speakItem(ctx, route, name, done, detail, minutes) {
+  return h('li', { dataset: { sec: 's' }, class: 'tap' },
+    h('button', { class: 'row-btn', onclick: () => ctx.go(route), 'aria-label': `${done ? 'Again: ' : 'Start '}${name}, ${detail}` },
+      h('span', { class: 'name' }, name),
+      h('span', { class: 'min' }, done ? '✓' : `${minutes}′`),
+      h('span', { class: 'detail' }, done ? 'Done today · tap to practice again' : detail),
+      h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));
 }

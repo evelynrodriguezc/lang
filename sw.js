@@ -2,7 +2,7 @@
 // When you change any file, bump VERSION so phones download the new copy.
 // `npm test` fails if a file is missing from PRECACHE.
 
-const VERSION = '0.5.1';
+const VERSION = '0.6.0';
 const CACHE = `lang-${VERSION}`;
 
 const PRECACHE = [
@@ -22,6 +22,7 @@ const PRECACHE = [
   'src/core/interview.js',
   'src/core/planner.js',
   'src/core/progress.js',
+  'src/core/repeat.js',
   'src/core/sentences.js',
   'src/core/session.js',
   'src/core/settings.js',
@@ -31,19 +32,31 @@ const PRECACHE = [
   'src/ui/blocks.js',
   'src/ui/dom.js',
   'src/ui/interview.js',
+  'src/ui/repeat.js',
   'src/ui/review.js',
   'src/ui/settings.js',
   'src/ui/today.js',
   'exams/toefl-ibt-2026/exam.json',
   'exams/toefl-ibt-2026/vocab/academic-core.json',
   'exams/toefl-ibt-2026/speaking/interview.json',
+  'exams/toefl-ibt-2026/speaking/listen-repeat.json',
   'exams/toefl-ibt-2026/writing/build-sentence.json',
 ];
 
+// Generated lists of audio files (tools/gen-audio.mjs). Each file listed is precached too.
+const AUDIO_INDEXES = ['exams/toefl-ibt-2026/speaking/audio/index.json'];
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((p) => new Request(p, { cache: 'reload' })))),
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const reload = (p) => new Request(p, { cache: 'reload' });
+    await cache.addAll([...PRECACHE, ...AUDIO_INDEXES].map(reload));
+    for (const idx of AUDIO_INDEXES) {
+      const res = await cache.match(idx);
+      const { base, files } = await res.json();
+      await cache.addAll(files.map((f) => reload(base + f.file)));
+    }
+  })());
 });
 
 self.addEventListener('activate', (event) => {

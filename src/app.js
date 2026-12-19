@@ -7,8 +7,9 @@ import { todayScreen } from './ui/today.js';
 import { reviewScreen } from './ui/review.js';
 import { settingsScreen } from './ui/settings.js';
 import { interviewScreen } from './ui/interview.js';
+import { repeatScreen } from './ui/repeat.js';
 
-export const APP_VERSION = '0.5.1';
+export const APP_VERSION = '0.6.0';
 
 const root = document.getElementById('app');
 
@@ -41,7 +42,7 @@ async function boot() {
     },
   };
 
-  const screens = { today: todayScreen, review: reviewScreen, settings: settingsScreen, interview: interviewScreen };
+  const screens = { today: todayScreen, review: reviewScreen, settings: settingsScreen, interview: interviewScreen, repeat: repeatScreen };
   const legacy = { hoy: 'today', repaso: 'review', ajustes: 'settings' };
   async function render() {
     const raw = location.hash.replace(/^#\/?/, '') || 'today';
@@ -83,9 +84,11 @@ function registerServiceWorker() {
     });
   }).catch((e) => console.warn('Service worker not registered:', e));
 
+  // Reload only when an update takes over, not when the very first worker does.
+  const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading) return;
+    if (reloading || !hadController) return;
     reloading = true;
     location.reload();
   });

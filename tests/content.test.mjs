@@ -49,6 +49,12 @@ test('service worker precaches every app file', () => {
   const needed = ['index.html', 'manifest.webmanifest',
     ...['src', 'exams', 'icons'].flatMap((d) => walk(join(ROOT, d)).map((p) => relative(ROOT, p)))]
     .filter((p) => !p.endsWith('.DS_Store'));
+  // Audio listed in a generated index (AUDIO_INDEXES in sw.js) is precached through it.
+  const indexes = JSON.parse(sw.match(/const AUDIO_INDEXES = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));
+  for (const idx of indexes) {
+    const { base, files } = JSON.parse(readFileSync(join(ROOT, idx), 'utf8'));
+    list.push(idx, ...files.map((f) => base + f.file));
+  }
   const missing = needed.filter((p) => !list.includes(p));
   assert.deepEqual(missing, [], 'Agrega estos archivos a PRECACHE en sw.js');
   const extra = list.filter((p) => p !== './' && !needed.includes(p));

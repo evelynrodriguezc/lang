@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "set": "listen-repeat",
+  "title": "Listen and Repeat: escenarios de práctica",
+  "lang": "en",
+  "format": "7 frases por escenario, de más corta a más larga. \" | \" marca los bloques para practicar por partes. voice: voz de macOS para generar el audio (npm run audio).",
+  "scenarios": [
+    {
+      "id": "zoo", "topic": "Zoo volunteer training", "voice": "Samantha",
+      "intro": "You are training to be a volunteer guide at a city zoo. Listen to your supervisor and repeat what she says.",
+      "sentences": [
+        "Welcome to | your first day.",
+        "Please wear | your badge | at all times.",
+        "The giraffes | are fed twice a day, | in the morning | and at noon.",
+        "Visitors are not allowed | to give food | to any of the animals.",
+        "If a child gets lost, | bring them | to the information desk | near the gate.",
+        "The reptile house | closes an hour earlier | than the rest of the zoo | during the winter months.",
+        "At the end of your shift, | please return your radio | to the volunteer office | and sign out | on the tablet by the door."
+      ]
+    },
+    {
+      "id": "library", "topic": "Library orientation", "voice": "Daniel",
+      "intro": "You are starting a part-time job at the university library. Listen to the head librarian and repeat what he says.",
+      "sentences": [
+        "Thanks for | joining the team.",
+        "The front desk | opens at eight.",
+        "Students can borrow | up to ten books | at a time.",
+        "Quiet study rooms | can be reserved | online | for two hours.",
+        "If the printer runs out of paper, | the extra boxes | are in the cabinet | behind you.",
+        "Returned books | should be placed on the gray cart | so they can be checked | before going back on the shelves.",
+        "During final exams, | the library stays open | all night, | so we need volunteers | for the late shifts | on weekends."
+      ]
+    },
+    {
+      "id": "museum", "topic": "Museum guide", "voice": "Karen",
+      "intro": "You are learning to give tours at a natural history museum. Listen to the tour coordinator and repeat what she says.",
+      "sentences": [
+        "Our tour | starts here.",
+        "Please stay | with the group.",
+        "This skeleton | is more than | ten thousand years old.",
+        "Photos are welcome, | but please turn off | your camera flash.",
+        "The dinosaur hall | on the second floor | is our most popular exhibit.",
+        "Children under twelve | can pick up | a free activity booklet | at the gift shop | on the way out.",
+        "Before you leave, | take a moment | to visit the new ocean gallery, | which opened | just last month | in the east wing."
+      ]
+    },
+    {
+      "id": "lab", "topic": "Chemistry lab safety", "voice": "Samantha",
+      "intro": "You are a new teaching assistant in a chemistry lab. Listen to the lab manager and repeat what she says.",
+      "sentences": [
+        "Safety glasses | are required.",
+        "Never eat | or drink | in the lab.",
+        "Long hair | must be tied back | before you begin.",
+        "All chemicals | should be labeled | with the date | and your initials.",
+        "If anything spills, | tell an instructor | right away | instead of cleaning it yourself.",
+        "The emergency shower | is next to the door, | and the eyewash station | is beside the sink.",
+        "At the end of each session, | wipe down your bench, | turn off the gas, | and make sure | all the waste containers | are closed."
+      ]
+    },
+    {
+      "id": "cafe", "topic": "Campus café", "voice": "Daniel",
+      "intro": "You just started working at the campus café. Listen to the shift manager and repeat what he says.",
+      "sentences": [
+        "Good morning, | everyone.",
+        "We open | in ten minutes.",
+        "Please wash your hands | before handling food.",
+        "Today's special | is a vegetable soup | with fresh bread.",
+        "Customers who bring | their own cup | get a small discount.",
+        "If we run out of milk, | there are more cartons | in the large refrigerator | in the back room.",
+        "When it gets busy | around lunchtime, | one person should take orders | while the others | prepare the drinks | and clean the tables."
+      ]
+    },
+    {
+      "id": "orientation", "topic": "New student orientation", "voice": "Karen",
+      "intro": "You are helping at new student orientation. Listen to the orientation leader and repeat what she says.",
+      "sentences": [
+        "Welcome | to campus.",
+        "Your student card | is in the envelope.",
+        "The card also works | as a bus pass | in the city.",
+        "Course registration | closes | at the end of next week.",
+        "Your academic advisor | will contact you | by email | in the next few days.",
+        "The health center | offers free appointments | for all students, | but you need to book them | in advance.",
+        "If you have any questions | about housing or meal plans, | the student services office | in the main building | is open | until six."
+      ]
+    },
+    {
+      "id": "gym", "topic": "Recreation center", "voice": "Samantha",
+      "intro": "You are training to work at the front desk of the recreation center. Listen to the coordinator and repeat what she says.",
+      "sentences": [
+        "Please show | your student card.",
+        "Towels are available | at the desk.",
+        "The pool is closed | for cleaning | on Mondays.",
+        "Group fitness classes | are free | for all members.",
+        "New members must complete | a short safety session | before using the weights.",
+        "Lockers can be used | during your visit, | but anything left overnight | will be removed.",
+        "If someone feels unwell | while exercising, | call the staff member on duty | and do not leave the person | alone | until help arrives."
+      ]
+    },
+    {
+      "id": "field-trip", "topic": "Geology field trip", "voice": "Daniel",
+      "intro": "You are a student helper on a geology field trip. Listen to the professor and repeat what he says.",
+      "sentences": [
+        "The bus | leaves at seven.",
+        "Bring water | and a hat.",
+        "We will stop | for lunch | near the river.",
+        "Please collect | only small rock samples | from the ground.",
+        "Each group | should record the location | of every sample | in their notebook.",
+        "The trail to the cliffs | can be slippery | after it rains, | so wear shoes | with good grip.",
+        "When we get back to campus, | we will sort the samples | in the lab | and compare them | with the maps | we studied last week."
+      ]
+    },
+    {
+      "id": "hotel", "topic": "Hotel reception", "voice": "Karen",
+      "intro": "You are starting an internship at a hotel reception desk. Listen to the manager and repeat what she says.",
+      "sentences": [
+        "Check-in | starts at three.",
+        "Breakfast | is served until ten.",
+        "Guests can leave | their bags here | after checkout.",
+        "The swimming pool | on the roof | is open all year.",
+        "Please ask every guest | for a phone number | in case we need to reach them.",
+        "If a guest reports a problem | with their room, | write it down | and call maintenance | immediately.",
+        "Remind guests | that the airport shuttle | leaves from the main entrance | every hour, | and that they should arrive | ten minutes early."
+      ]
+    },
+    {
+      "id": "garden", "topic": "Community garden", "voice": "Samantha",
+      "intro": "You are volunteering at a community garden. Listen to the garden coordinator and repeat what she says.",
+      "sentences": [
+        "Gloves are | in the shed.",
+        "Water the plants | early in the morning.",
+        "The tomatoes | need support | as they grow taller.",
+        "Please put weeds | in the green bin, | not in the compost.",
+        "Each volunteer | is responsible for | one section of the garden | every week.",
+        "Vegetables that are ready | can be picked | and taken | to the food bank | on Fridays.",
+        "Before you go home, | rinse the tools, | hang them back | on the wall, | and make sure | the gate is locked | behind you."
+      ]
+    },
+    {
+      "id": "radio", "topic": "Campus radio station", "voice": "Daniel",
+      "intro": "You are joining the campus radio station. Listen to the station manager and repeat what he says.",
+      "sentences": [
+        "The studio | is down the hall.",
+        "Turn off your phone | before recording.",
+        "Every show | starts with a short introduction.",
+        "Speak clearly | and stay close | to the microphone.",
+        "Music played on air | must come | from our approved list.",
+        "If you make a mistake | during a live show, | just pause, | apologize briefly, | and continue.",
+        "Volunteers who complete | three training sessions | can apply | to host their own program | starting | next semester."
+      ]
+    },
+    {
+      "id": "airport", "topic": "Airport information desk", "voice": "Karen",
+      "intro": "You are training to work at an airport information desk. Listen to your trainer and repeat what she says.",
+      "sentences": [
+        "Gate changes | are announced here.",
+        "Lost items | go to the security office.",
+        "International flights | depart | from terminal B.",
+        "Passengers should arrive | at least | two hours early.",
+        "The train to the city center | leaves | every fifteen minutes.",
+        "Travelers with large bags | can use the elevators | at the end of the hall | instead of the escalators.",
+        "If a flight is canceled, | direct passengers | to the airline counter | so they can book | a new ticket | without paying extra."
+      ]
+    }
+  ]
+}

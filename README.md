@@ -4,7 +4,7 @@ App personal para preparar el **TOEFL iBT** (formato vigente desde el 21 de ener
 
 La interfaz está **en inglés**, como inmersión. Las traducciones y las notas de falsos amigos están en español.
 
-Estado actual: **fase 1** (vocabulario académico con repetición espaciada), más **Build a Sentence** (Writing) y **Take an Interview** (Speaking).
+Estado actual: **fase 1** (vocabulario académico con repetición espaciada), más **Build a Sentence** (Writing), **Take an Interview** y **Listen and Repeat** (Speaking).
 
 ---
 
@@ -92,6 +92,14 @@ Cuando cambies cualquier archivo:
 - Para practicar como en el examen, desactiva **Show the question text** en la pantalla inicial: así solo escuchas la pregunta.
 - Si no das permiso al micrófono, puedes practicar igual en voz alta con el temporizador.
 
+### Listen and Repeat
+
+- En **Today → Speaking**. 7 frases de un escenario (zoológico, biblioteca, laboratorio…), de más corta a más larga, como en el examen. Rotan 12 escenarios.
+- Escuchas cada frase **una sola vez**, suena un pitido y la repites. La grabación se detiene sola cuando dejas de hablar (o a los 8, 10 o 12 segundos, según el largo).
+- Al final ves cada frase. Con conexión, Lang compara lo que dijiste palabra por palabra y marca en rojo las que faltaron. Sin conexión, escuchas tu grabación y eliges cuánto repetiste.
+- **Practice in parts:** para las frases difíciles, escuchas la frase creciendo por bloques ("At the end of your shift" → "… please return your radio" → …) y la repites en voz alta en cada paso. Es la técnica para retener frases largas: memorizar bloques, no palabras sueltas.
+- El audio es real y está pregenerado con voces de EE. UU., Reino Unido y Australia. Funciona sin conexión.
+
 ## 6. El formato del examen (resumen)
 
 Fuente: *ETS, TOEFL iBT Test: 2026 Update — Test Blueprint and Specifications* y la tabla oficial de la escala 1–6.
@@ -130,6 +138,8 @@ exams/toefl-ibt-2026/
   vocab/academic-core.json  150 palabras académicas, 23 falsos amigos
   writing/build-sentence.json  72 oraciones para Build a Sentence
   speaking/interview.json      12 entrevistas de 4 preguntas
+  speaking/listen-repeat.json  12 escenarios de 7 frases
+  speaking/audio/              audio generado (no editar a mano)
 ```
 
 Cada palabra se ve así:
@@ -202,7 +212,10 @@ npm run serve      # http://localhost:8080
 npm test           # pruebas: repaso, fechas, sesión, respaldo, contenido, precache
 npm run validate   # revisa los JSON de contenido
 npm run icons      # regenera los iconos
+npm run audio      # genera el audio de Listen and Repeat (solo en Mac)
 ```
+
+**Audio:** si cambias una frase en `listen-repeat.json`, ejecuta `npm run audio`. Solo se regeneran los archivos que cambiaron, con las voces de macOS (`say`) y `afconvert`, ambos incluidos en el sistema. `npm run validate` avisa si algún audio no coincide con su texto. El service worker guarda todos los audios para usarlos sin conexión, a partir de la lista `speaking/audio/index.json`.
 
 - No hay paso de compilación ni dependencias: HTML, CSS y JavaScript (módulos ES) tal cual.
 - `src/core/` contiene la lógica, sin DOM, y se prueba con `node:test`.
@@ -216,7 +229,7 @@ Si se agrega retroalimentación con IA, por ejemplo para Writing, irá detrás d
 
 1. ✅ Vocabulario con repetición espaciada, sin conexión, instalable.
 2. Reading: Complete the Words, Read in Daily Life, Read an Academic Passage, con temporizador y explicación de cada respuesta.
-3. Speaking: ✅ Take an Interview (grabación, medición de pausas, andamio que se retira, rúbrica). Pendiente: Listen and Repeat (frases cada vez más largas, por bloques).
+3. Speaking: ✅ Take an Interview (grabación, medición de pausas, andamio que se retira, rúbrica) y ✅ Listen and Repeat (audio pregenerado, comparación palabra por palabra, práctica por bloques).
 4. Writing: ✅ Build a Sentence (tiempos verbales). Pendiente: Email y Academic Discussion, con temporizador, contador de palabras y rúbrica.
 5. Listening con audio pregenerado.
 6. Progreso por sección (como rango de banda) y un plan de "Today" completo, según tus resultados y la fecha del examen.

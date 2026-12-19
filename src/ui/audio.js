@@ -76,6 +76,14 @@ export function createRecorder(stream, audioCtx) {
         } else done();
       });
     },
+    /** Latest volume sample (RMS), for stopping when the speaker goes quiet. */
+    level() {
+      return samples.length ? samples[samples.length - 1] : 0;
+    },
+    /** Volume samples so far. */
+    levels() {
+      return samples;
+    },
     dispose() {
       clearInterval(timer);
       source.disconnect();
@@ -187,4 +195,48 @@ export function beep(audioCtx, freq = 880, ms = 160) {
     o.start();
     o.stop(audioCtx.currentTime + ms / 1000 + 0.02);
   } catch { /* no audio output */ }
+}
+
+// ---------- pre-generated clips ----------
+// Played through Web Audio, not <audio>: iOS Safari asks for media in byte
+// ranges, which a cache-first service worker answers with the whole file,
+// and then <audio> refuses to play it offline. Decoding the file avoids that.
+
+const clipCache = new Map();
+
+export async function loadClip(audioCtx, url) {
+  if (clipCache.has(url)) return clipCache.get(url);
+  const p = fetch(url)
+    .then((r) => { if (!r.ok) throw new Error(`Audio missing: ${url}`); return r.arrayBuffer(); })
+    .then((buf) => new Promise((res, rej) => audioCtx.decodeAudioData(buf, res, rej)));
+  clipCache.set(url, p);
+  p.catch(() => clipCache.delete(url));
+  return p;
+}
+
+let current = null;
+
+/** Play a clip; resolves when it ends (or is stopped). Falls back to the system voice. */
+export async function playClip(audioCtx, url, fallbackText) {
+  stopClip();
+  try {
+    const buffer = await loadClip(audioCtx, url);
+    await audioCtx.resume().catch(() => {});
+    return await new Promise((resolve) => {
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audioCtx.destination);
+      src.onended = () => { if (current === src) current = null; resolve(); };
+      current = src;
+      src.start();
+    });
+  } catch (e) {
+    console.warn(e);
+    if (fallbackText) await speak(fallbackText);
+  }
+}
+
+export function stopClip() {
+  try { current?.stop(); } catch { /* already stopped */ }
+  current = null;
 }

@@ -1,0 +1,1461 @@
+{
+ "note": "Generado por tools/gen-audio.mjs. No editar a mano.",
+ "base": "exams/toefl-ibt-2026/",
+ "files": [
+  {
+   "file": "speaking/audio/zoo-1.m4a",
+   "text": "Welcome to your first day.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-1-p1.m4a",
+   "text": "Welcome to",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-2.m4a",
+   "text": "Please wear your badge at all times.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-2-p1.m4a",
+   "text": "Please wear",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-2-p2.m4a",
+   "text": "Please wear your badge",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-3.m4a",
+   "text": "The giraffes are fed twice a day, in the morning and at noon.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-3-p1.m4a",
+   "text": "The giraffes",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-3-p2.m4a",
+   "text": "The giraffes are fed twice a day,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-3-p3.m4a",
+   "text": "The giraffes are fed twice a day, in the morning",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-4.m4a",
+   "text": "Visitors are not allowed to give food to any of the animals.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-4-p1.m4a",
+   "text": "Visitors are not allowed",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-4-p2.m4a",
+   "text": "Visitors are not allowed to give food",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-5.m4a",
+   "text": "If a child gets lost, bring them to the information desk near the gate.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-5-p1.m4a",
+   "text": "If a child gets lost,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-5-p2.m4a",
+   "text": "If a child gets lost, bring them",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-5-p3.m4a",
+   "text": "If a child gets lost, bring them to the information desk",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-6.m4a",
+   "text": "The reptile house closes an hour earlier than the rest of the zoo during the winter months.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-6-p1.m4a",
+   "text": "The reptile house",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-6-p2.m4a",
+   "text": "The reptile house closes an hour earlier",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-6-p3.m4a",
+   "text": "The reptile house closes an hour earlier than the rest of the zoo",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-7.m4a",
+   "text": "At the end of your shift, please return your radio to the volunteer office and sign out on the tablet by the door.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-7-p1.m4a",
+   "text": "At the end of your shift,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-7-p2.m4a",
+   "text": "At the end of your shift, please return your radio",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-7-p3.m4a",
+   "text": "At the end of your shift, please return your radio to the volunteer office",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/zoo-7-p4.m4a",
+   "text": "At the end of your shift, please return your radio to the volunteer office and sign out",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/library-1.m4a",
+   "text": "Thanks for joining the team.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-1-p1.m4a",
+   "text": "Thanks for",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-2.m4a",
+   "text": "The front desk opens at eight.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-2-p1.m4a",
+   "text": "The front desk",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-3.m4a",
+   "text": "Students can borrow up to ten books at a time.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-3-p1.m4a",
+   "text": "Students can borrow",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-3-p2.m4a",
+   "text": "Students can borrow up to ten books",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-4.m4a",
+   "text": "Quiet study rooms can be reserved online for two hours.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-4-p1.m4a",
+   "text": "Quiet study rooms",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-4-p2.m4a",
+   "text": "Quiet study rooms can be reserved",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-4-p3.m4a",
+   "text": "Quiet study rooms can be reserved online",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-5.m4a",
+   "text": "If the printer runs out of paper, the extra boxes are in the cabinet behind you.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-5-p1.m4a",
+   "text": "If the printer runs out of paper,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-5-p2.m4a",
+   "text": "If the printer runs out of paper, the extra boxes",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-5-p3.m4a",
+   "text": "If the printer runs out of paper, the extra boxes are in the cabinet",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-6.m4a",
+   "text": "Returned books should be placed on the gray cart so they can be checked before going back on the shelves.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-6-p1.m4a",
+   "text": "Returned books",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-6-p2.m4a",
+   "text": "Returned books should be placed on the gray cart",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-6-p3.m4a",
+   "text": "Returned books should be placed on the gray cart so they can be checked",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7.m4a",
+   "text": "During final exams, the library stays open all night, so we need volunteers for the late shifts on weekends.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7-p1.m4a",
+   "text": "During final exams,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7-p2.m4a",
+   "text": "During final exams, the library stays open",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7-p3.m4a",
+   "text": "During final exams, the library stays open all night,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7-p4.m4a",
+   "text": "During final exams, the library stays open all night, so we need volunteers",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/library-7-p5.m4a",
+   "text": "During final exams, the library stays open all night, so we need volunteers for the late shifts",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/museum-1.m4a",
+   "text": "Our tour starts here.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-1-p1.m4a",
+   "text": "Our tour",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-2.m4a",
+   "text": "Please stay with the group.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-2-p1.m4a",
+   "text": "Please stay",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-3.m4a",
+   "text": "This skeleton is more than ten thousand years old.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-3-p1.m4a",
+   "text": "This skeleton",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-3-p2.m4a",
+   "text": "This skeleton is more than",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-4.m4a",
+   "text": "Photos are welcome, but please turn off your camera flash.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-4-p1.m4a",
+   "text": "Photos are welcome,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-4-p2.m4a",
+   "text": "Photos are welcome, but please turn off",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-5.m4a",
+   "text": "The dinosaur hall on the second floor is our most popular exhibit.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-5-p1.m4a",
+   "text": "The dinosaur hall",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-5-p2.m4a",
+   "text": "The dinosaur hall on the second floor",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-6.m4a",
+   "text": "Children under twelve can pick up a free activity booklet at the gift shop on the way out.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-6-p1.m4a",
+   "text": "Children under twelve",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-6-p2.m4a",
+   "text": "Children under twelve can pick up",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-6-p3.m4a",
+   "text": "Children under twelve can pick up a free activity booklet",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-6-p4.m4a",
+   "text": "Children under twelve can pick up a free activity booklet at the gift shop",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7.m4a",
+   "text": "Before you leave, take a moment to visit the new ocean gallery, which opened just last month in the east wing.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7-p1.m4a",
+   "text": "Before you leave,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7-p2.m4a",
+   "text": "Before you leave, take a moment",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7-p3.m4a",
+   "text": "Before you leave, take a moment to visit the new ocean gallery,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7-p4.m4a",
+   "text": "Before you leave, take a moment to visit the new ocean gallery, which opened",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/museum-7-p5.m4a",
+   "text": "Before you leave, take a moment to visit the new ocean gallery, which opened just last month",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/lab-1.m4a",
+   "text": "Safety glasses are required.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-1-p1.m4a",
+   "text": "Safety glasses",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-2.m4a",
+   "text": "Never eat or drink in the lab.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-2-p1.m4a",
+   "text": "Never eat",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-2-p2.m4a",
+   "text": "Never eat or drink",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-3.m4a",
+   "text": "Long hair must be tied back before you begin.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-3-p1.m4a",
+   "text": "Long hair",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-3-p2.m4a",
+   "text": "Long hair must be tied back",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-4.m4a",
+   "text": "All chemicals should be labeled with the date and your initials.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-4-p1.m4a",
+   "text": "All chemicals",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-4-p2.m4a",
+   "text": "All chemicals should be labeled",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-4-p3.m4a",
+   "text": "All chemicals should be labeled with the date",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-5.m4a",
+   "text": "If anything spills, tell an instructor right away instead of cleaning it yourself.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-5-p1.m4a",
+   "text": "If anything spills,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-5-p2.m4a",
+   "text": "If anything spills, tell an instructor",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-5-p3.m4a",
+   "text": "If anything spills, tell an instructor right away",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-6.m4a",
+   "text": "The emergency shower is next to the door, and the eyewash station is beside the sink.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-6-p1.m4a",
+   "text": "The emergency shower",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-6-p2.m4a",
+   "text": "The emergency shower is next to the door,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-6-p3.m4a",
+   "text": "The emergency shower is next to the door, and the eyewash station",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7.m4a",
+   "text": "At the end of each session, wipe down your bench, turn off the gas, and make sure all the waste containers are closed.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7-p1.m4a",
+   "text": "At the end of each session,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7-p2.m4a",
+   "text": "At the end of each session, wipe down your bench,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7-p3.m4a",
+   "text": "At the end of each session, wipe down your bench, turn off the gas,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7-p4.m4a",
+   "text": "At the end of each session, wipe down your bench, turn off the gas, and make sure",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/lab-7-p5.m4a",
+   "text": "At the end of each session, wipe down your bench, turn off the gas, and make sure all the waste containers",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/cafe-1.m4a",
+   "text": "Good morning, everyone.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-1-p1.m4a",
+   "text": "Good morning,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-2.m4a",
+   "text": "We open in ten minutes.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-2-p1.m4a",
+   "text": "We open",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-3.m4a",
+   "text": "Please wash your hands before handling food.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-3-p1.m4a",
+   "text": "Please wash your hands",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-4.m4a",
+   "text": "Today's special is a vegetable soup with fresh bread.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-4-p1.m4a",
+   "text": "Today's special",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-4-p2.m4a",
+   "text": "Today's special is a vegetable soup",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-5.m4a",
+   "text": "Customers who bring their own cup get a small discount.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-5-p1.m4a",
+   "text": "Customers who bring",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-5-p2.m4a",
+   "text": "Customers who bring their own cup",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-6.m4a",
+   "text": "If we run out of milk, there are more cartons in the large refrigerator in the back room.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-6-p1.m4a",
+   "text": "If we run out of milk,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-6-p2.m4a",
+   "text": "If we run out of milk, there are more cartons",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-6-p3.m4a",
+   "text": "If we run out of milk, there are more cartons in the large refrigerator",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7.m4a",
+   "text": "When it gets busy around lunchtime, one person should take orders while the others prepare the drinks and clean the tables.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7-p1.m4a",
+   "text": "When it gets busy",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7-p2.m4a",
+   "text": "When it gets busy around lunchtime,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7-p3.m4a",
+   "text": "When it gets busy around lunchtime, one person should take orders",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7-p4.m4a",
+   "text": "When it gets busy around lunchtime, one person should take orders while the others",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/cafe-7-p5.m4a",
+   "text": "When it gets busy around lunchtime, one person should take orders while the others prepare the drinks",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/orientation-1.m4a",
+   "text": "Welcome to campus.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-1-p1.m4a",
+   "text": "Welcome",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-2.m4a",
+   "text": "Your student card is in the envelope.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-2-p1.m4a",
+   "text": "Your student card",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-3.m4a",
+   "text": "The card also works as a bus pass in the city.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-3-p1.m4a",
+   "text": "The card also works",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-3-p2.m4a",
+   "text": "The card also works as a bus pass",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-4.m4a",
+   "text": "Course registration closes at the end of next week.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-4-p1.m4a",
+   "text": "Course registration",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-4-p2.m4a",
+   "text": "Course registration closes",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-5.m4a",
+   "text": "Your academic advisor will contact you by email in the next few days.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-5-p1.m4a",
+   "text": "Your academic advisor",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-5-p2.m4a",
+   "text": "Your academic advisor will contact you",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-5-p3.m4a",
+   "text": "Your academic advisor will contact you by email",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-6.m4a",
+   "text": "The health center offers free appointments for all students, but you need to book them in advance.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-6-p1.m4a",
+   "text": "The health center",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-6-p2.m4a",
+   "text": "The health center offers free appointments",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-6-p3.m4a",
+   "text": "The health center offers free appointments for all students,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-6-p4.m4a",
+   "text": "The health center offers free appointments for all students, but you need to book them",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7.m4a",
+   "text": "If you have any questions about housing or meal plans, the student services office in the main building is open until six.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7-p1.m4a",
+   "text": "If you have any questions",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7-p2.m4a",
+   "text": "If you have any questions about housing or meal plans,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7-p3.m4a",
+   "text": "If you have any questions about housing or meal plans, the student services office",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7-p4.m4a",
+   "text": "If you have any questions about housing or meal plans, the student services office in the main building",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/orientation-7-p5.m4a",
+   "text": "If you have any questions about housing or meal plans, the student services office in the main building is open",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/gym-1.m4a",
+   "text": "Please show your student card.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-1-p1.m4a",
+   "text": "Please show",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-2.m4a",
+   "text": "Towels are available at the desk.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-2-p1.m4a",
+   "text": "Towels are available",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-3.m4a",
+   "text": "The pool is closed for cleaning on Mondays.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-3-p1.m4a",
+   "text": "The pool is closed",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-3-p2.m4a",
+   "text": "The pool is closed for cleaning",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-4.m4a",
+   "text": "Group fitness classes are free for all members.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-4-p1.m4a",
+   "text": "Group fitness classes",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-4-p2.m4a",
+   "text": "Group fitness classes are free",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-5.m4a",
+   "text": "New members must complete a short safety session before using the weights.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-5-p1.m4a",
+   "text": "New members must complete",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-5-p2.m4a",
+   "text": "New members must complete a short safety session",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-6.m4a",
+   "text": "Lockers can be used during your visit, but anything left overnight will be removed.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-6-p1.m4a",
+   "text": "Lockers can be used",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-6-p2.m4a",
+   "text": "Lockers can be used during your visit,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-6-p3.m4a",
+   "text": "Lockers can be used during your visit, but anything left overnight",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7.m4a",
+   "text": "If someone feels unwell while exercising, call the staff member on duty and do not leave the person alone until help arrives.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7-p1.m4a",
+   "text": "If someone feels unwell",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7-p2.m4a",
+   "text": "If someone feels unwell while exercising,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7-p3.m4a",
+   "text": "If someone feels unwell while exercising, call the staff member on duty",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7-p4.m4a",
+   "text": "If someone feels unwell while exercising, call the staff member on duty and do not leave the person",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/gym-7-p5.m4a",
+   "text": "If someone feels unwell while exercising, call the staff member on duty and do not leave the person alone",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/field-trip-1.m4a",
+   "text": "The bus leaves at seven.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-1-p1.m4a",
+   "text": "The bus",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-2.m4a",
+   "text": "Bring water and a hat.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-2-p1.m4a",
+   "text": "Bring water",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-3.m4a",
+   "text": "We will stop for lunch near the river.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-3-p1.m4a",
+   "text": "We will stop",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-3-p2.m4a",
+   "text": "We will stop for lunch",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-4.m4a",
+   "text": "Please collect only small rock samples from the ground.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-4-p1.m4a",
+   "text": "Please collect",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-4-p2.m4a",
+   "text": "Please collect only small rock samples",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-5.m4a",
+   "text": "Each group should record the location of every sample in their notebook.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-5-p1.m4a",
+   "text": "Each group",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-5-p2.m4a",
+   "text": "Each group should record the location",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-5-p3.m4a",
+   "text": "Each group should record the location of every sample",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-6.m4a",
+   "text": "The trail to the cliffs can be slippery after it rains, so wear shoes with good grip.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-6-p1.m4a",
+   "text": "The trail to the cliffs",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-6-p2.m4a",
+   "text": "The trail to the cliffs can be slippery",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-6-p3.m4a",
+   "text": "The trail to the cliffs can be slippery after it rains,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-6-p4.m4a",
+   "text": "The trail to the cliffs can be slippery after it rains, so wear shoes",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7.m4a",
+   "text": "When we get back to campus, we will sort the samples in the lab and compare them with the maps we studied last week.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7-p1.m4a",
+   "text": "When we get back to campus,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7-p2.m4a",
+   "text": "When we get back to campus, we will sort the samples",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7-p3.m4a",
+   "text": "When we get back to campus, we will sort the samples in the lab",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7-p4.m4a",
+   "text": "When we get back to campus, we will sort the samples in the lab and compare them",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/field-trip-7-p5.m4a",
+   "text": "When we get back to campus, we will sort the samples in the lab and compare them with the maps",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/hotel-1.m4a",
+   "text": "Check-in starts at three.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-1-p1.m4a",
+   "text": "Check-in",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-2.m4a",
+   "text": "Breakfast is served until ten.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-2-p1.m4a",
+   "text": "Breakfast",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-3.m4a",
+   "text": "Guests can leave their bags here after checkout.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-3-p1.m4a",
+   "text": "Guests can leave",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-3-p2.m4a",
+   "text": "Guests can leave their bags here",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-4.m4a",
+   "text": "The swimming pool on the roof is open all year.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-4-p1.m4a",
+   "text": "The swimming pool",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-4-p2.m4a",
+   "text": "The swimming pool on the roof",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-5.m4a",
+   "text": "Please ask every guest for a phone number in case we need to reach them.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-5-p1.m4a",
+   "text": "Please ask every guest",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-5-p2.m4a",
+   "text": "Please ask every guest for a phone number",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-6.m4a",
+   "text": "If a guest reports a problem with their room, write it down and call maintenance immediately.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-6-p1.m4a",
+   "text": "If a guest reports a problem",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-6-p2.m4a",
+   "text": "If a guest reports a problem with their room,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-6-p3.m4a",
+   "text": "If a guest reports a problem with their room, write it down",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-6-p4.m4a",
+   "text": "If a guest reports a problem with their room, write it down and call maintenance",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7.m4a",
+   "text": "Remind guests that the airport shuttle leaves from the main entrance every hour, and that they should arrive ten minutes early.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7-p1.m4a",
+   "text": "Remind guests",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7-p2.m4a",
+   "text": "Remind guests that the airport shuttle",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7-p3.m4a",
+   "text": "Remind guests that the airport shuttle leaves from the main entrance",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7-p4.m4a",
+   "text": "Remind guests that the airport shuttle leaves from the main entrance every hour,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/hotel-7-p5.m4a",
+   "text": "Remind guests that the airport shuttle leaves from the main entrance every hour, and that they should arrive",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/garden-1.m4a",
+   "text": "Gloves are in the shed.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-1-p1.m4a",
+   "text": "Gloves are",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-2.m4a",
+   "text": "Water the plants early in the morning.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-2-p1.m4a",
+   "text": "Water the plants",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-3.m4a",
+   "text": "The tomatoes need support as they grow taller.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-3-p1.m4a",
+   "text": "The tomatoes",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-3-p2.m4a",
+   "text": "The tomatoes need support",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-4.m4a",
+   "text": "Please put weeds in the green bin, not in the compost.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-4-p1.m4a",
+   "text": "Please put weeds",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-4-p2.m4a",
+   "text": "Please put weeds in the green bin,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-5.m4a",
+   "text": "Each volunteer is responsible for one section of the garden every week.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-5-p1.m4a",
+   "text": "Each volunteer",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-5-p2.m4a",
+   "text": "Each volunteer is responsible for",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-5-p3.m4a",
+   "text": "Each volunteer is responsible for one section of the garden",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-6.m4a",
+   "text": "Vegetables that are ready can be picked and taken to the food bank on Fridays.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-6-p1.m4a",
+   "text": "Vegetables that are ready",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-6-p2.m4a",
+   "text": "Vegetables that are ready can be picked",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-6-p3.m4a",
+   "text": "Vegetables that are ready can be picked and taken",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-6-p4.m4a",
+   "text": "Vegetables that are ready can be picked and taken to the food bank",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7.m4a",
+   "text": "Before you go home, rinse the tools, hang them back on the wall, and make sure the gate is locked behind you.",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p1.m4a",
+   "text": "Before you go home,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p2.m4a",
+   "text": "Before you go home, rinse the tools,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p3.m4a",
+   "text": "Before you go home, rinse the tools, hang them back",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p4.m4a",
+   "text": "Before you go home, rinse the tools, hang them back on the wall,",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p5.m4a",
+   "text": "Before you go home, rinse the tools, hang them back on the wall, and make sure",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/garden-7-p6.m4a",
+   "text": "Before you go home, rinse the tools, hang them back on the wall, and make sure the gate is locked",
+   "voice": "Samantha"
+  },
+  {
+   "file": "speaking/audio/radio-1.m4a",
+   "text": "The studio is down the hall.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-1-p1.m4a",
+   "text": "The studio",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-2.m4a",
+   "text": "Turn off your phone before recording.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-2-p1.m4a",
+   "text": "Turn off your phone",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-3.m4a",
+   "text": "Every show starts with a short introduction.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-3-p1.m4a",
+   "text": "Every show",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-4.m4a",
+   "text": "Speak clearly and stay close to the microphone.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-4-p1.m4a",
+   "text": "Speak clearly",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-4-p2.m4a",
+   "text": "Speak clearly and stay close",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-5.m4a",
+   "text": "Music played on air must come from our approved list.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-5-p1.m4a",
+   "text": "Music played on air",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-5-p2.m4a",
+   "text": "Music played on air must come",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-6.m4a",
+   "text": "If you make a mistake during a live show, just pause, apologize briefly, and continue.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-6-p1.m4a",
+   "text": "If you make a mistake",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-6-p2.m4a",
+   "text": "If you make a mistake during a live show,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-6-p3.m4a",
+   "text": "If you make a mistake during a live show, just pause,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-6-p4.m4a",
+   "text": "If you make a mistake during a live show, just pause, apologize briefly,",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7.m4a",
+   "text": "Volunteers who complete three training sessions can apply to host their own program starting next semester.",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7-p1.m4a",
+   "text": "Volunteers who complete",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7-p2.m4a",
+   "text": "Volunteers who complete three training sessions",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7-p3.m4a",
+   "text": "Volunteers who complete three training sessions can apply",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7-p4.m4a",
+   "text": "Volunteers who complete three training sessions can apply to host their own program",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/radio-7-p5.m4a",
+   "text": "Volunteers who complete three training sessions can apply to host their own program starting",
+   "voice": "Daniel"
+  },
+  {
+   "file": "speaking/audio/airport-1.m4a",
+   "text": "Gate changes are announced here.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-1-p1.m4a",
+   "text": "Gate changes",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-2.m4a",
+   "text": "Lost items go to the security office.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-2-p1.m4a",
+   "text": "Lost items",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-3.m4a",
+   "text": "International flights depart from terminal B.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-3-p1.m4a",
+   "text": "International flights",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-3-p2.m4a",
+   "text": "International flights depart",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-4.m4a",
+   "text": "Passengers should arrive at least two hours early.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-4-p1.m4a",
+   "text": "Passengers should arrive",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-4-p2.m4a",
+   "text": "Passengers should arrive at least",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-5.m4a",
+   "text": "The train to the city center leaves every fifteen minutes.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-5-p1.m4a",
+   "text": "The train to the city center",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-5-p2.m4a",
+   "text": "The train to the city center leaves",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-6.m4a",
+   "text": "Travelers with large bags can use the elevators at the end of the hall instead of the escalators.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-6-p1.m4a",
+   "text": "Travelers with large bags",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-6-p2.m4a",
+   "text": "Travelers with large bags can use the elevators",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-6-p3.m4a",
+   "text": "Travelers with large bags can use the elevators at the end of the hall",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7.m4a",
+   "text": "If a flight is canceled, direct passengers to the airline counter so they can book a new ticket without paying extra.",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7-p1.m4a",
+   "text": "If a flight is canceled,",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7-p2.m4a",
+   "text": "If a flight is canceled, direct passengers",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7-p3.m4a",
+   "text": "If a flight is canceled, direct passengers to the airline counter",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7-p4.m4a",
+   "text": "If a flight is canceled, direct passengers to the airline counter so they can book",
+   "voice": "Karen"
+  },
+  {
+   "file": "speaking/audio/airport-7-p5.m4a",
+   "text": "If a flight is canceled, direct passengers to the airline counter so they can book a new ticket",
+   "voice": "Karen"
+  }
+ ]
+}

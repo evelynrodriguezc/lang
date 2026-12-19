@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { PATTERNS, parseResponse } from '../src/core/sentences.js';
 import { FRAMES } from '../src/core/interview.js';
+import { parseSentence, audioJobs } from '../src/core/repeat.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const POS = new Set(['n.', 'v.', 'adj.', 'adv.']);
@@ -105,6 +106,40 @@ export function validateInterviewSet(set, file = 'set') {
   return errors;
 }
 
+/** `examDir` given → also checks that every audio file exists and matches its text. */
+export function validateRepeatSet(set, file = 'set', examDir = null) {
+  const errors = [];
+  const err = (m) => errors.push(`${file}: ${m}`);
+  if (set.schema !== 1) err('schema debe ser 1');
+  if (!Array.isArray(set.scenarios) || set.scenarios.length === 0) { err('sin escenarios'); return errors; }
+  const ids = new Set();
+  set.scenarios.forEach((sc, i) => {
+    const at = `escenario ${i} (${sc?.id ?? '?'})`;
+    if (!/^[a-z0-9-]+$/.test(sc?.id || '')) err(`${at}: id inválido`);
+    if (ids.has(sc?.id)) err(`${at}: id repetido`);
+    ids.add(sc?.id);
+    for (const k of ['topic', 'intro', 'voice']) if (typeof sc?.[k] !== 'string' || !sc[k].trim()) err(`${at}: falta "${k}"`);
+    if (!Array.isArray(sc?.sentences) || sc.sentences.length !== 7) { err(`${at}: debe tener exactamente 7 frases`); return; }
+    const lengths = sc.sentences.map((s) => parseSentence(s).text.split(/\s+/).length);
+    if (lengths[0] > lengths[6]) err(`${at}: la última frase debe ser más larga que la primera`);
+    sc.sentences.forEach((s, j) => {
+      if (/\d/.test(s)) err(`${at}, frase ${j + 1}: escribe los números con letras (el reconocimiento de voz los compara mejor)`);
+      if (/\|\s*\|/.test(s) || /^\s*\||\|\s*$/.test(s)) err(`${at}, frase ${j + 1}: bloque vacío entre |`);
+    });
+  });
+  if (examDir && !errors.length) {
+    const indexPath = join(examDir, 'speaking/audio/index.json');
+    const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : { files: [] };
+    const have = new Map(index.files.map((f) => [f.file, f]));
+    const stale = set.scenarios.flatMap(audioJobs).filter((j) => {
+      const f = have.get(j.file);
+      return !f || f.text !== j.text || f.voice !== j.voice || !existsSync(join(examDir, j.file));
+    });
+    if (stale.length) err(`${stale.length} audio(s) faltan o no coinciden con el texto (p. ej. ${stale[0].file}). Ejecuta: npm run audio`);
+  }
+  return errors;
+}
+
 export function validateExam(examDir) {
   const errors = [];
   const examPath = join(examDir, 'exam.json');
@@ -137,6 +172,15 @@ export function validateExam(examDir) {
     if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
     try {
       errors.push(...validateInterviewSet(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', '')));
+    } catch (e) {
+      errors.push(`${p}: JSON inválido (${e.message})`);
+    }
+  }
+  for (const rel of exam.repeatSets || []) {
+    const p = join(examDir, rel);
+    if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
+    try {
+      errors.push(...validateRepeatSet(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', ''), examDir));
     } catch (e) {
       errors.push(`${p}: JSON inválido (${e.message})`);
     }
