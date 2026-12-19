@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "set": "interview",
+  "title": "Take an Interview: entrevistas de práctica",
+  "lang": "en",
+  "format": "Cada entrevista tiene 4 preguntas sobre un tema, de lo personal a lo abstracto. kind: personal | opinion | choice | hypothetical. ideas: dos semillas para quien se queda en blanco.",
+  "interviews": [
+    {
+      "id": "libraries", "topic": "Campus libraries",
+      "intro": "Thanks for joining our study on how students use the campus library.",
+      "questions": [
+        {"kind": "personal", "text": "How often do you go to a library, and what do you usually do there?", "ideas": ["a quiet place to focus before exams", "borrowing books vs. using the Wi-Fi"]},
+        {"kind": "opinion", "text": "Some people say libraries are less important now that so much information is online. What do you think?", "ideas": ["not everything online is reliable", "a free space for people without a good place to study"]},
+        {"kind": "choice", "text": "Do you prefer studying alone or in a group? Why?", "ideas": ["alone: fewer distractions", "group: someone explains what you missed"]},
+        {"kind": "hypothetical", "text": "If the university had money for only one improvement to the library, what should it be, and why?", "ideas": ["longer opening hours during exam weeks", "more group study rooms you can book"]}
+      ]
+    },
+    {
+      "id": "transport", "topic": "Getting around the city",
+      "intro": "We're doing a survey about transportation in cities.",
+      "questions": [
+        {"kind": "personal", "text": "How do you usually get to work or class, and how long does it take?", "ideas": ["bus, bike, or car, and why", "what you do during the trip"]},
+        {"kind": "opinion", "text": "What is one thing that would make public transportation in your city better?", "ideas": ["more frequent buses at night", "a single card or app for every line"]},
+        {"kind": "choice", "text": "Some cities are closing downtown streets to cars. Do you think that's a good idea?", "ideas": ["cleaner air and safer streets", "harder for older people and deliveries"]},
+        {"kind": "hypothetical", "text": "In the future, do you think most people will still own a car? Explain.", "ideas": ["car-sharing and self-driving taxis", "rural areas will still need cars"]}
+      ]
+    },
+    {
+      "id": "online-learning", "topic": "Technology and learning",
+      "intro": "Our department is collecting opinions about technology in education.",
+      "questions": [
+        {"kind": "personal", "text": "Have you ever taken a class online? What was it like?", "ideas": ["flexible schedule, but hard to stay motivated", "a specific course you took"]},
+        {"kind": "opinion", "text": "What are the main advantages of online classes compared with in-person classes?", "ideas": ["no commute, so more time to study", "you can replay a lecture you didn't understand"]},
+        {"kind": "choice", "text": "Should universities allow students to use AI tools for homework? Why or why not?", "ideas": ["useful for feedback and practice", "students might stop thinking for themselves"]},
+        {"kind": "hypothetical", "text": "How do you think classrooms will be different twenty years from now?", "ideas": ["more personalized lessons", "teachers as guides instead of lecturers"]}
+      ]
+    },
+    {
+      "id": "food", "topic": "Food and eating habits",
+      "intro": "We're researching students' eating habits for the campus dining service.",
+      "questions": [
+        {"kind": "personal", "text": "What kind of food do you usually eat on a busy day?", "ideas": ["something quick like a sandwich", "cooking on Sunday for the whole week"]},
+        {"kind": "choice", "text": "Do you think it's better to cook at home or eat out? Why?", "ideas": ["cooking is cheaper and healthier", "eating out is social and saves time"]},
+        {"kind": "opinion", "text": "Should schools be responsible for teaching students how to eat healthily?", "ideas": ["habits start when you're young", "parents have a bigger role"]},
+        {"kind": "hypothetical", "text": "If you could change one thing about how people in your country eat, what would it be?", "ideas": ["less sugar in drinks", "more time for family meals"]}
+      ]
+    },
+    {
+      "id": "careers", "topic": "Work and careers",
+      "intro": "The career center is interviewing students about their plans after graduation.",
+      "questions": [
+        {"kind": "personal", "text": "What job would you like to have in ten years?", "ideas": ["your field and why it interests you", "a person who inspired you"]},
+        {"kind": "choice", "text": "Is it more important to have a job you love or a job that pays well?", "ideas": ["passion keeps you motivated", "money gives security for your family"]},
+        {"kind": "opinion", "text": "Some people change careers several times. What are the advantages and disadvantages of that?", "ideas": ["new skills and less boredom", "starting over at a lower salary"]},
+        {"kind": "hypothetical", "text": "How should young people prepare for jobs that don't exist yet?", "ideas": ["learn how to learn", "communication and teamwork never go out of date"]}
+      ]
+    },
+    {
+      "id": "environment", "topic": "The environment",
+      "intro": "We're conducting interviews for a project on environmental habits.",
+      "questions": [
+        {"kind": "personal", "text": "What do you personally do to reduce waste?", "ideas": ["a reusable water bottle", "repairing things instead of buying new ones"]},
+        {"kind": "opinion", "text": "Should single-use plastic bags be banned? Why?", "ideas": ["they end up in rivers and oceans", "people adapt quickly to bringing their own bags"]},
+        {"kind": "choice", "text": "Who has more responsibility for protecting the environment: governments or individuals?", "ideas": ["governments can change rules for millions of people", "small daily choices add up"]},
+        {"kind": "hypothetical", "text": "Imagine your city could either expand bike lanes or improve recycling. Which should it choose, and why?", "ideas": ["bike lanes reduce traffic and pollution", "recycling helps everyone, not only cyclists"]}
+      ]
+    },
+    {
+      "id": "travel", "topic": "Travel and culture",
+      "intro": "We're studying how travel affects the way people see the world.",
+      "questions": [
+        {"kind": "personal", "text": "Tell me about a place you visited that surprised you.", "ideas": ["the food, the people, or the weather", "what you expected vs. what you found"]},
+        {"kind": "choice", "text": "Is it better to travel alone or with friends?", "ideas": ["alone: total freedom and meeting locals", "friends: safer and more fun"]},
+        {"kind": "opinion", "text": "What can people learn from living in another country for a year?", "ideas": ["patience and independence", "seeing your own culture from outside"]},
+        {"kind": "hypothetical", "text": "Some people say tourism harms popular cities. How could cities balance tourism and the needs of residents?", "ideas": ["limits on short-term rentals", "a tourist tax that funds local services"]}
+      ]
+    },
+    {
+      "id": "free-time", "topic": "Free time and hobbies",
+      "intro": "Thanks for helping with our research on how people spend their free time.",
+      "questions": [
+        {"kind": "personal", "text": "What do you like to do on weekends?", "ideas": ["a hobby and how you started it", "resting vs. being active"]},
+        {"kind": "opinion", "text": "Should students have hobbies even when they're very busy with school?", "ideas": ["hobbies reduce stress", "time management matters more than free time"]},
+        {"kind": "choice", "text": "Do you think people spend too much time on their phones in their free time?", "ideas": ["scrolling instead of talking to friends", "phones also help people learn and connect"]},
+        {"kind": "hypothetical", "text": "If you had one extra free day every week, what new skill would you learn, and why?", "ideas": ["playing an instrument", "a practical skill like cooking or coding"]}
+      ]
+    },
+    {
+      "id": "housing", "topic": "Housing and roommates",
+      "intro": "The housing office is interviewing students about where they live.",
+      "questions": [
+        {"kind": "personal", "text": "Describe the place where you live now.", "ideas": ["size, location, and who you live with", "your favorite part of it"]},
+        {"kind": "choice", "text": "Would you rather live in a big city or a small town? Why?", "ideas": ["city: jobs, culture, transportation", "town: calm, cheaper, closer community"]},
+        {"kind": "opinion", "text": "What makes someone a good roommate?", "ideas": ["respecting quiet hours", "communicating problems early"]},
+        {"kind": "hypothetical", "text": "Should universities guarantee housing for all first-year students? Why or why not?", "ideas": ["it helps new students make friends", "it's expensive for the university"]}
+      ]
+    },
+    {
+      "id": "news", "topic": "News and media",
+      "intro": "We're doing a study on how people get information about current events.",
+      "questions": [
+        {"kind": "personal", "text": "How do you usually find out about the news?", "ideas": ["apps, websites, or social media", "how often you check"]},
+        {"kind": "opinion", "text": "Do you trust information you see on social media? Why or why not?", "ideas": ["anyone can post anything", "checking the original source"]},
+        {"kind": "choice", "text": "Should schools teach students how to identify false information?", "ideas": ["a basic skill like reading or math", "students can practice with real examples"]},
+        {"kind": "hypothetical", "text": "How do you think the way people get news will change in the future?", "ideas": ["short videos and AI summaries", "more local, community news"]}
+      ]
+    },
+    {
+      "id": "exercise", "topic": "Exercise and health",
+      "intro": "The recreation center is gathering opinions about exercise on campus.",
+      "questions": [
+        {"kind": "personal", "text": "How do you stay active during the week?", "ideas": ["walking or biking to class", "a sport or the gym"]},
+        {"kind": "opinion", "text": "Should physical education be required for university students?", "ideas": ["good for mental health during stressful terms", "adults should choose for themselves"]},
+        {"kind": "choice", "text": "Is it better to exercise at a gym or outdoors?", "ideas": ["gym: equipment and any weather", "outdoors: free and fresh air"]},
+        {"kind": "hypothetical", "text": "What could companies do to help their employees stay healthy?", "ideas": ["flexible hours to exercise", "healthy food at work"]}
+      ]
+    },
+    {
+      "id": "languages", "topic": "Learning languages",
+      "intro": "We're interviewing language learners for a research project.",
+      "questions": [
+        {"kind": "personal", "text": "Why are you learning English?", "ideas": ["a graduate program or job", "travel and meeting people"]},
+        {"kind": "opinion", "text": "What is the most difficult part of learning a new language for you?", "ideas": ["speaking without translating in your head", "understanding fast native speakers"]},
+        {"kind": "choice", "text": "Is it better to learn a language in a classroom or by living abroad?", "ideas": ["classroom: grammar and structure", "abroad: you have to use it every day"]},
+        {"kind": "hypothetical", "text": "Should all children learn a second language in primary school? Why?", "ideas": ["children learn pronunciation more easily", "it opens more opportunities later"]}
+      ]
+    }
+  ]
+}

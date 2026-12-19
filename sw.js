@@ -2,7 +2,7 @@
 // When you change any file, bump VERSION so phones download the new copy.
 // `npm test` fails if a file is missing from PRECACHE.
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const CACHE = `lang-${VERSION}`;
 
 const PRECACHE = [
@@ -19,6 +19,7 @@ const PRECACHE = [
   'src/core/cards.js',
   'src/core/content.js',
   'src/core/dates.js',
+  'src/core/interview.js',
   'src/core/planner.js',
   'src/core/progress.js',
   'src/core/sentences.js',
@@ -26,13 +27,16 @@ const PRECACHE = [
   'src/core/settings.js',
   'src/core/srs.js',
   'src/core/storage.js',
+  'src/ui/audio.js',
   'src/ui/blocks.js',
   'src/ui/dom.js',
+  'src/ui/interview.js',
   'src/ui/review.js',
   'src/ui/settings.js',
   'src/ui/today.js',
   'exams/toefl-ibt-2026/exam.json',
   'exams/toefl-ibt-2026/vocab/academic-core.json',
+  'exams/toefl-ibt-2026/speaking/interview.json',
   'exams/toefl-ibt-2026/writing/build-sentence.json',
 ];
 

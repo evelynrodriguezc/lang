@@ -1,6 +1,6 @@
 {
   "name": "lang",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "PWA personal para preparar el TOEFL iBT (formato 2026), sin conexión.",
   "type": "module",

@@ -4,7 +4,7 @@ App personal para preparar el **TOEFL iBT** (formato vigente desde el 21 de ener
 
 La interfaz está **en inglés**, como inmersión. Las traducciones y las notas de falsos amigos están en español.
 
-Estado actual: **fase 1** (vocabulario académico con repetición espaciada) y **Build a Sentence** de Writing.
+Estado actual: **fase 1** (vocabulario académico con repetición espaciada), más **Build a Sentence** (Writing) y **Take an Interview** (Speaking).
 
 ---
 
@@ -81,6 +81,17 @@ Cuando cambies cualquier archivo:
 - En cada sesión ocupan hasta el **40 % del tiempo**; el resto es vocabulario. Si no hay vocabulario pendiente, pueden ocupar toda la sesión.
 - Teclado: 1–9 eligen una ficha, Retroceso quita la última, Enter revisa.
 
+### Take an Interview
+
+- En **Today → Speaking**, una entrevista al día: 4 preguntas sobre un tema, de lo personal a lo abstracto. Rotan 12 temas.
+- Igual que en el examen: escuchas la pregunta (voz del iPhone), suena un pitido y tienes **45 segundos**, sin preparación. ETS no publica el tiempo en el blueprint; 45 s es lo que reportan las guías. Si TestReady muestra otro, cámbialo en `responseSeconds` de `exam.json`.
+- **Ayuda que se va retirando:** en las primeras 3 entrevistas ves frases para empezar y dos ideas; de la 4 a la 7, solo el esquema Respuesta → Razón → Ejemplo (las ideas, si las pides); desde la 8, nada salvo que pidas una pista.
+- **Al terminar** escuchas cada respuesta y ves cuánto tardaste en empezar, cuánto hablaste y tu pausa más larga (se mide con el volumen del micrófono, sin conexión). Si hay conexión, también la transcripción, las palabras por minuto y las muletillas (um, like…).
+- Luego marcas la checklist y te pones una nota de 0 a 5 según la rúbrica.
+- **Privacidad:** las grabaciones se borran al salir de la pantalla. Solo se guardan tus notas y las mediciones.
+- Para practicar como en el examen, desactiva **Show the question text** en la pantalla inicial: así solo escuchas la pregunta.
+- Si no das permiso al micrófono, puedes practicar igual en voz alta con el temporizador.
+
 ## 6. El formato del examen (resumen)
 
 Fuente: *ETS, TOEFL iBT Test: 2026 Update — Test Blueprint and Specifications* y la tabla oficial de la escala 1–6.
@@ -118,6 +129,7 @@ exams/toefl-ibt-2026/
   exam.json                 secciones, tareas, escala, mazos de vocabulario
   vocab/academic-core.json  150 palabras académicas, 23 falsos amigos
   writing/build-sentence.json  72 oraciones para Build a Sentence
+  speaking/interview.json      12 entrevistas de 4 preguntas
 ```
 
 Cada palabra se ve así:
@@ -204,7 +216,7 @@ Si se agrega retroalimentación con IA, por ejemplo para Writing, irá detrás d
 
 1. ✅ Vocabulario con repetición espaciada, sin conexión, instalable.
 2. Reading: Complete the Words, Read in Daily Life, Read an Academic Passage, con temporizador y explicación de cada respuesta.
-3. Speaking: Listen and Repeat (frases cada vez más largas, por bloques) y Take an Interview (plantillas para no quedarte en blanco), con grabación y rúbrica.
+3. Speaking: ✅ Take an Interview (grabación, medición de pausas, andamio que se retira, rúbrica). Pendiente: Listen and Repeat (frases cada vez más largas, por bloques).
 4. Writing: ✅ Build a Sentence (tiempos verbales). Pendiente: Email y Academic Discussion, con temporizador, contador de palabras y rúbrica.
 5. Listening con audio pregenerado.
 6. Progreso por sección (como rango de banda) y un plan de "Today" completo, según tus resultados y la fecha del examen.

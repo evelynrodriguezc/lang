@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS = {
   dailyGoalMinutes: 30,     // 15 | 30 | 45 | 60
   lastBackup: null,        // ISO timestamp
   palette: 'classic',      // classic | earth | neon
+  interviewShowText: true, // show Take an Interview questions as text (the real test is audio only)
+  interviewTranscribe: true, // live transcript (Web Speech); off if it clashes with recording on iOS
 };
 
 export const PALETTES = ['classic', 'earth', 'neon'];
@@ -31,6 +33,8 @@ export function normalizeSettings(saved = {}) {
   if ([15, 30, 45, 60].includes(saved.dailyGoalMinutes)) s.dailyGoalMinutes = saved.dailyGoalMinutes;
   if (typeof saved.lastBackup === 'string') s.lastBackup = saved.lastBackup;
   if (PALETTES.includes(saved.palette)) s.palette = saved.palette;
+  if (typeof saved.interviewShowText === 'boolean') s.interviewShowText = saved.interviewShowText;
+  if (typeof saved.interviewTranscribe === 'boolean') s.interviewTranscribe = saved.interviewTranscribe;
   return s;
 }
 

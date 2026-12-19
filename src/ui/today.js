@@ -5,11 +5,12 @@ import { isResumable, remaining } from '../core/session.js';
 import { diffDays, toDay } from '../core/dates.js';
 import { getExtra, canKeepGoing, addBlock } from './blocks.js';
 import { secondsByDay, streak, dailyProgress } from '../core/progress.js';
+import { nextInterview, doneToday } from '../core/interview.js';
 
 const BANDS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
 const LATER = [
   { sec: 'r', name: 'Reading', detail: 'Complete the Words, Daily Life, Academic Passage · phase 2' },
-  { sec: 's', name: 'Speaking', detail: 'Listen and Repeat, Take an Interview · phase 3' },
+  { sec: 's', name: 'Speaking', detail: 'Listen and Repeat · phase 3' },
   { sec: 'w', name: 'Writing', detail: 'Write an Email, Academic Discussion · phase 4' },
   { sec: 'l', name: 'Listening', detail: 'Four audio tasks · phase 5' },
 ];
@@ -22,7 +23,10 @@ export async function todayScreen(ctx) {
   const extra = await getExtra(ctx, today);
   const plan = planSession(content, states, today, settings, extra);
   const cd = examCountdown(today, settings.examDay);
-  const byDay = secondsByDay(await ctx.store.getAll('log'));
+  const log = await ctx.store.getAll('log');
+  const byDay = secondsByDay(log);
+  const iv = content.interviews.length ? nextInterview(content.interviews, log) : null;
+  const ivDone = doneToday(log, today);
   const day = dailyProgress(byDay, today, settings.dailyGoalMinutes);
   const run = streak(byDay, today);
 
@@ -77,6 +81,15 @@ export async function todayScreen(ctx) {
         : canKeepGoing(ctx, today, extra)
           ? h('button', { class: 'primary', onclick: () => addBlock(ctx, today) }, 'Keep going · another block')
           : h('button', { class: 'primary', disabled: true }, 'All caught up')),
+    iv && h('div', { style: 'display:grid;gap:.5rem' },
+      h('h2', { class: 'eyebrow', id: 'speak-h' }, 'Speaking'),
+      h('ul', { class: 'plan', 'aria-labelledby': 'speak-h' },
+        h('li', { dataset: { sec: 's' } },
+          h('span', { class: 'name' }, 'Take an Interview'),
+          h('span', { class: 'min' }, ivDone ? '✓' : '4′'),
+          h('span', { class: 'detail' }, ivDone ? 'Done today · another one is optional' : `4 questions · ${iv.topic}`))),
+      h('button', { class: ivDone ? 'btn' : 'primary secondary', onclick: () => ctx.go('interview') },
+        ivDone ? 'Another interview' : 'Start interview')),
     h('div', { style: 'display:grid;gap:.5rem' },
       h('h2', { class: 'eyebrow', id: 'later-h' }, 'Coming soon'),
       h('ul', { class: 'plan later', 'aria-labelledby': 'later-h' },

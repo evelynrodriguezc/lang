@@ -6,8 +6,9 @@ import { mount, h } from './ui/dom.js';
 import { todayScreen } from './ui/today.js';
 import { reviewScreen } from './ui/review.js';
 import { settingsScreen } from './ui/settings.js';
+import { interviewScreen } from './ui/interview.js';
 
-export const APP_VERSION = '0.4.0';
+export const APP_VERSION = '0.5.0';
 
 const root = document.getElementById('app');
 
@@ -40,7 +41,7 @@ async function boot() {
     },
   };
 
-  const screens = { today: todayScreen, review: reviewScreen, settings: settingsScreen };
+  const screens = { today: todayScreen, review: reviewScreen, settings: settingsScreen, interview: interviewScreen };
   const legacy = { hoy: 'today', repaso: 'review', ajustes: 'settings' };
   async function render() {
     const raw = location.hash.replace(/^#\/?/, '') || 'today';

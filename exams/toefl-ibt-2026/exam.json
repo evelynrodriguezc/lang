@@ -68,11 +68,12 @@
       "minutes": 8,
       "tasks": [
         { "id": "listen-repeat", "name": "Listen and Repeat", "items": 7, "points": 5, "cefr": "A1–C2" },
-        { "id": "take-interview", "name": "Take an Interview", "items": 4, "points": 5, "cefr": "A1–C2", "responseSeconds": null }
+        { "id": "take-interview", "name": "Take an Interview", "items": 4, "points": 5, "cefr": "A1–C2", "responseSeconds": 45, "prepSeconds": 0, "note": "45 s sin preparación según guías de terceros (ETS no lo publica en el blueprint); verificar en TestReady" }
       ]
     }
   ],
-  "todo": "Tiempos por tarea (email, discussion, respuesta de interview) no figuran en el blueprint: verificar en TOEFL TestReady antes de las fases de Writing y Speaking.",
+  "todo": "Tiempos por tarea (email, discussion) no figuran en el blueprint: verificar en TOEFL TestReady antes de las fases de Writing y Speaking.",
   "vocabDecks": ["vocab/academic-core.json"],
-  "buildSentenceSets": ["writing/build-sentence.json"]
+  "buildSentenceSets": ["writing/build-sentence.json"],
+  "interviewSets": ["speaking/interview.json"]
 }

@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PATTERNS, parseResponse } from '../src/core/sentences.js';
+import { FRAMES } from '../src/core/interview.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const POS = new Set(['n.', 'v.', 'adj.', 'adv.']);
@@ -82,6 +83,28 @@ export function validateSentenceSet(set, file = 'set') {
   return errors;
 }
 
+export function validateInterviewSet(set, file = 'set') {
+  const errors = [];
+  const err = (m) => errors.push(`${file}: ${m}`);
+  if (set.schema !== 1) err('schema debe ser 1');
+  if (!Array.isArray(set.interviews) || set.interviews.length === 0) { err('sin entrevistas'); return errors; }
+  const ids = new Set();
+  set.interviews.forEach((iv, i) => {
+    const at = `entrevista ${i} (${iv?.id ?? '?'})`;
+    if (!/^[a-z0-9-]+$/.test(iv?.id || '')) err(`${at}: id inválido`);
+    if (ids.has(iv?.id)) err(`${at}: id repetido`);
+    ids.add(iv?.id);
+    for (const k of ['topic', 'intro']) if (typeof iv?.[k] !== 'string' || !iv[k].trim()) err(`${at}: falta "${k}"`);
+    if (!Array.isArray(iv?.questions) || iv.questions.length !== 4) { err(`${at}: debe tener exactamente 4 preguntas`); return; }
+    iv.questions.forEach((q, j) => {
+      if (!Object.hasOwn(FRAMES, q?.kind)) err(`${at}, pregunta ${j + 1}: "kind" debe ser uno de ${Object.keys(FRAMES).join(', ')}`);
+      if (typeof q?.text !== 'string' || !/[?.]$/.test(q.text.trim())) err(`${at}, pregunta ${j + 1}: "text" debe terminar en ? o .`);
+      if (!Array.isArray(q?.ideas) || q.ideas.length < 1 || q.ideas.some((x) => typeof x !== 'string' || !x.trim())) err(`${at}, pregunta ${j + 1}: "ideas" debe ser una lista de textos`);
+    });
+  });
+  return errors;
+}
+
 export function validateExam(examDir) {
   const errors = [];
   const examPath = join(examDir, 'exam.json');
@@ -105,6 +128,15 @@ export function validateExam(examDir) {
     if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
     try {
       errors.push(...validateSentenceSet(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', '')));
+    } catch (e) {
+      errors.push(`${p}: JSON inválido (${e.message})`);
+    }
+  }
+  for (const rel of exam.interviewSets || []) {
+    const p = join(examDir, rel);
+    if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
+    try {
+      errors.push(...validateInterviewSet(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', '')));
     } catch (e) {
       errors.push(`${p}: JSON inválido (${e.message})`);
     }
