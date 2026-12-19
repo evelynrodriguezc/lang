@@ -9,7 +9,7 @@ import { settingsScreen } from './ui/settings.js';
 import { interviewScreen } from './ui/interview.js';
 import { repeatScreen } from './ui/repeat.js';
 
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.6.1';
 
 const root = document.getElementById('app');
 

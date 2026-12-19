@@ -2,7 +2,7 @@
 // When you change any file, bump VERSION so phones download the new copy.
 // `npm test` fails if a file is missing from PRECACHE.
 
-const VERSION = '0.6.0';
+const VERSION = '0.6.1';
 const CACHE = `lang-${VERSION}`;
 
 const PRECACHE = [
