@@ -73,5 +73,6 @@
     }
   ],
   "todo": "Tiempos por tarea (email, discussion, respuesta de interview) no figuran en el blueprint: verificar en TOEFL TestReady antes de las fases de Writing y Speaking.",
-  "vocabDecks": ["vocab/academic-core.json"]
+  "vocabDecks": ["vocab/academic-core.json"],
+  "buildSentenceSets": ["writing/build-sentence.json"]
 }

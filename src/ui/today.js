@@ -1,5 +1,5 @@
 import { h, circled, plural } from './dom.js';
-import { planVocabSession, examCountdown } from '../core/planner.js';
+import { planSession, examCountdown } from '../core/planner.js';
 import { boxCounts } from '../core/srs.js';
 import { isResumable, remaining } from '../core/session.js';
 import { diffDays, toDay } from '../core/dates.js';
@@ -10,7 +10,7 @@ const BANDS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
 const LATER = [
   { sec: 'r', name: 'Reading', detail: 'Complete the Words, Daily Life, Academic Passage · phase 2' },
   { sec: 's', name: 'Speaking', detail: 'Listen and Repeat, Take an Interview · phase 3' },
-  { sec: 'w', name: 'Writing', detail: 'Build a Sentence, Email, Academic Discussion · phase 4' },
+  { sec: 'w', name: 'Writing', detail: 'Write an Email, Academic Discussion · phase 4' },
   { sec: 'l', name: 'Listening', detail: 'Four audio tasks · phase 5' },
 ];
 
@@ -20,7 +20,7 @@ export async function todayScreen(ctx) {
   const saved = (await ctx.store.get('kv', 'session'))?.value;
   const resume = isResumable(saved, today) ? saved : null;
   const extra = await getExtra(ctx, today);
-  const plan = planVocabSession(content.cards, states, today, settings, extra);
+  const plan = planSession(content, states, today, settings, extra);
   const cd = examCountdown(today, settings.examDay);
   const byDay = secondsByDay(await ctx.store.getAll('log'));
   const day = dailyProgress(byDay, today, settings.dailyGoalMinutes);
@@ -34,11 +34,15 @@ export async function todayScreen(ctx) {
   const minutes = resume ? Math.max(1, Math.round(remaining(resume) * 10 / 60)) : plan.minutes;
   const hasWork = resume || plan.queue.length > 0;
 
-  const vocabDetail = resume
-    ? `Session in progress · ${plural(remaining(resume), 'card left', 'cards left')}`
-    : plan.queue.length
-      ? [plan.reviews && plural(plan.reviews, 'review', 'reviews'), plan.fresh && plural(plan.fresh, 'new card', 'new cards')].filter(Boolean).join(' · ')
-      : 'Nothing due today';
+  const detail = (p, newOne, newMany) => (p.queue.length
+    ? [p.reviews && plural(p.reviews, 'review', 'reviews'), p.fresh && plural(p.fresh, newOne, newMany)].filter(Boolean).join(' · ')
+    : 'Nothing due today');
+  const lines = resume
+    ? [{ sec: 'v', name: 'Session in progress', min: minutes, detail: plural(remaining(resume), 'item left', 'items left') }]
+    : [
+        { sec: 'v', name: 'Academic vocabulary', min: plan.vocabMinutes, detail: detail(plan.vocab, 'new card', 'new cards') },
+        content.sentences.length > 0 && { sec: 'w', name: 'Build a Sentence', min: plan.sentenceMinutes, detail: detail(plan.sentences, 'new sentence', 'new sentences') },
+      ].filter(Boolean);
 
   const startLabel = resume ? `Continue · ${minutes} min` : hasWork ? `Start · ${minutes} min` : 'All caught up';
 
@@ -54,10 +58,10 @@ export async function todayScreen(ctx) {
       cd?.phase === 'final' && h('p', { class: 'muted' }, 'Final week: reviews only, no new cards.')),
 
     h('ol', { class: 'plan', 'aria-label': "Today's plan" },
-      h('li', { dataset: { sec: 'v' } },
-        h('span', { class: 'name' }, 'Academic vocabulary'),
-        h('span', { class: 'min' }, hasWork ? `${minutes}′` : '—'),
-        h('span', { class: 'detail' }, vocabDetail)),
+      lines.map((l) => h('li', { dataset: { sec: l.sec } },
+        h('span', { class: 'name' }, l.name),
+        h('span', { class: 'min' }, l.min ? `${l.min}′` : '—'),
+        h('span', { class: 'detail' }, l.detail))),
     ),
 
     backupNudge(ctx, today),
@@ -97,7 +101,7 @@ function backupNudge(ctx, today) {
 function goalPanel(ctx, cd) {
   const goal = ctx.settings.goals.overall;
   const sections = ctx.content.exam.sections;
-  const counts = boxCounts(ctx.content.cards, ctx.states);
+  const counts = boxCounts(ctx.content.vocab, ctx.states);
   const labels = ['unseen', '1 day', '2 days', '4 days', '8 days', '16 days'];
 
   return h('section', { class: 'goal-panel', 'aria-labelledby': 'goal-h' },

@@ -210,6 +210,7 @@ p { margin: 0; }
 }
 .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .grades.two { grid-template-columns: repeat(2, 1fr); }
+.grades.one { grid-template-columns: 1fr; }
 .grades button {
   min-height: 3.5rem; border: 0; border-radius: var(--radius); background: var(--surface);
   font-weight: 700; display: grid; place-content: center; gap: .1rem; line-height: 1.15;
@@ -258,6 +259,33 @@ p { margin: 0; }
 .verdict.ok { color: var(--ok); }
 .verdict.bad { color: var(--bad); }
 .answer ins { text-decoration: none; border-bottom: 3px solid var(--c); }
+
+/* ---------- Build a Sentence ---------- */
+.bubble { padding: .75rem 1rem; border-radius: 18px; max-width: 34ch; }
+.bubble.them { background: var(--surface); border-bottom-left-radius: 6px; justify-self: start; font-size: 1.05rem; }
+.bubble.me {
+  justify-self: end; max-width: 100%;
+  background: none; border: 1.5px solid var(--sec-w); border-bottom-right-radius: 6px;
+  line-height: 2.4;
+}
+.slot {
+  display: inline-block; vertical-align: baseline;
+  min-width: 3.25rem; min-height: 2.25rem; margin: 0 .1rem; padding: 0 .55rem;
+  border: 0; border-radius: 8px; line-height: 2.25rem;
+  background: var(--sec-w); color: var(--on-w); font-weight: 650;
+}
+.slot.empty { background: var(--surface); box-shadow: inset 0 -3px 0 var(--sec-w); }
+.slot:disabled { opacity: 1; cursor: default; }
+.slot.bad { background: var(--surface); color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); text-decoration: line-through; }
+.slot.ok { background: var(--surface); color: var(--ok); box-shadow: inset 0 0 0 2px var(--ok); }
+.bank { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tile {
+  min-height: 2.75rem; padding: 0 .9rem;
+  border: 1.5px solid var(--rule); border-radius: 12px; background: var(--bg);
+  font-size: 1.05rem; font-weight: 600;
+}
+.tile:disabled { visibility: hidden; }
+.verdict:empty { display: none; }
 
 /* ---------- goal panel (notebook touch) ---------- */
 .goal-panel { display: grid; gap: 1rem; padding: 1.25rem; background: var(--surface); border-radius: var(--radius-lg); }

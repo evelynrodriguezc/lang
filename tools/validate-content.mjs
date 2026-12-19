@@ -5,6 +5,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { PATTERNS, parseResponse } from '../src/core/sentences.js';
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const POS = new Set(['n.', 'v.', 'adj.', 'adv.']);
 
@@ -42,6 +44,44 @@ export function validateDeck(deck, file = 'deck') {
   return errors;
 }
 
+export function validateSentenceSet(set, file = 'set') {
+  const errors = [];
+  const err = (m) => errors.push(`${file}: ${m}`);
+  if (set.schema !== 1) err('schema debe ser 1');
+  if (!/^[a-z0-9-]+$/.test(set.set || '')) err('"set" debe ser un id en minúsculas');
+  if (!Array.isArray(set.items) || set.items.length === 0) { err('sin ítems'); return errors; }
+  const ids = new Set();
+  const norm = (t) => String(t).trim().toLowerCase();
+  set.items.forEach((it, i) => {
+    const at = `ítem ${i} (${it?.id ?? '?'})`;
+    if (!it || typeof it !== 'object') return err(`${at}: no es un objeto`);
+    if (!/^[a-z0-9-]+$/.test(it.id || '')) err(`${at}: id inválido`);
+    if (ids.has(it.id)) err(`${at}: id repetido`);
+    ids.add(it.id);
+    if (!Object.hasOwn(PATTERNS, it.pattern)) err(`${at}: "pattern" desconocido (${it.pattern}); usa uno de ${Object.keys(PATTERNS).join(', ')}`);
+    for (const k of ['context', 'response', 'note']) if (typeof it[k] !== 'string' || !it[k].trim()) err(`${at}: falta "${k}"`);
+    if (typeof it.response !== 'string') return;
+    const stripped = it.response.replace(/\[[^\[\]]+\]/g, '');
+    if (/[\[\]]/.test(stripped)) err(`${at}: corchetes desbalanceados en "response"`);
+    if (it.response.trimStart().startsWith('[')) err(`${at}: "response" debe empezar con texto dado, no con una ficha (la mayúscula delataría la respuesta)`);
+    const { tiles } = parseResponse(it.response);
+    if (tiles.length < 3 || tiles.length > 8) err(`${at}: debe tener entre 3 y 8 fichas (tiene ${tiles.length})`);
+    if (it.distractor !== undefined) {
+      if (typeof it.distractor !== 'string' || !it.distractor.trim()) err(`${at}: "distractor" vacío`);
+      else if (tiles.some((t) => norm(t) === norm(it.distractor))) err(`${at}: "distractor" repite una ficha de la respuesta`);
+    }
+    if (it.accept !== undefined) {
+      if (!Array.isArray(it.accept)) err(`${at}: "accept" debe ser una lista de órdenes`);
+      else it.accept.forEach((order, j) => {
+        const sorted = (a) => a.map(norm).sort().join('|');
+        if (!Array.isArray(order) || sorted(order) !== sorted(tiles)) err(`${at}: accept[${j}] debe usar exactamente las mismas fichas`);
+        else if (order.map(norm).join('|') === tiles.map(norm).join('|')) err(`${at}: accept[${j}] repite el orden principal`);
+      });
+    }
+  });
+  return errors;
+}
+
 export function validateExam(examDir) {
   const errors = [];
   const examPath = join(examDir, 'exam.json');
@@ -56,6 +96,15 @@ export function validateExam(examDir) {
     if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
     try {
       errors.push(...validateDeck(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', '')));
+    } catch (e) {
+      errors.push(`${p}: JSON inválido (${e.message})`);
+    }
+  }
+  for (const rel of exam.buildSentenceSets || []) {
+    const p = join(examDir, rel);
+    if (!existsSync(p)) { errors.push(`${p}: no existe`); continue; }
+    try {
+      errors.push(...validateSentenceSet(JSON.parse(readFileSync(p, 'utf8')), p.replace(ROOT + '/', '')));
     } catch (e) {
       errors.push(`${p}: JSON inválido (${e.message})`);
     }

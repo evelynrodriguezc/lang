@@ -96,7 +96,8 @@ export function buildQueue(cards, states, today, limits = DEFAULT_LIMITS, examDa
     reviews.push(c.id);
   }
 
-  const allowance = newAllowance([...states.values()], today, lim, examDay);
+  // Only this card set's introductions count (other skills have their own limits).
+  const allowance = newAllowance(cards.map((c) => states.get(c.id)), today, lim, examDay);
   const fresh = [];
   for (const c of cards) {
     if (fresh.length >= allowance) break;

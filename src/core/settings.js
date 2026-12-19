@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS = {
   examDay: null,           // "YYYY-MM-DD"
   goals: { overall: 4.5, reading: 4.5, listening: 4.5, writing: 4.5, speaking: 4.5 },
   newPerDay: DEFAULT_LIMITS.newPerDay,
+  sentencesPerDay: 6,      // new Build a Sentence items per day (0–20)
   sessionMinutes: 7,
   dailyGoalMinutes: 30,     // 15 | 30 | 45 | 60
   lastBackup: null,        // ISO timestamp
@@ -25,6 +26,7 @@ export function normalizeSettings(saved = {}) {
   if (saved.examDay === null || isDay(saved.examDay)) s.examDay = saved.examDay ?? null;
   for (const k of Object.keys(s.goals)) if (BAND(saved.goals?.[k])) s.goals[k] = saved.goals[k];
   if (Number.isInteger(saved.newPerDay) && saved.newPerDay >= 0 && saved.newPerDay <= 50) s.newPerDay = saved.newPerDay;
+  if (Number.isInteger(saved.sentencesPerDay) && saved.sentencesPerDay >= 0 && saved.sentencesPerDay <= 20) s.sentencesPerDay = saved.sentencesPerDay;
   if ([5, 7, 10, 15].includes(saved.sessionMinutes)) s.sessionMinutes = saved.sessionMinutes;
   if ([15, 30, 45, 60].includes(saved.dailyGoalMinutes)) s.dailyGoalMinutes = saved.dailyGoalMinutes;
   if (typeof saved.lastBackup === 'string') s.lastBackup = saved.lastBackup;

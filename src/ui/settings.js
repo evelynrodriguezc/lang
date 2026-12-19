@@ -41,6 +41,16 @@ export async function settingsScreen(ctx) {
     },
   });
 
+  // --- new Build a Sentence items per day
+  const sentInput = h('input', {
+    id: 'sentences-per-day', type: 'number', min: 0, max: 20, step: 1, inputmode: 'numeric', value: s.sentencesPerDay,
+    onchange: (e) => {
+      const n = Math.max(0, Math.min(20, Math.round(Number(e.target.value) || 0)));
+      e.target.value = n;
+      save({ sentencesPerDay: n });
+    },
+  });
+
   // --- session length
   const lengths = [5, 7, 10, 15];
   const seg = h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'len-label' },
@@ -191,9 +201,11 @@ export async function settingsScreen(ctx) {
     group('Study', 'g-study',
       [
         cell('New cards per day', 'new-per-day', newInput),
+        cell('New sentences per day', 'sentences-per-day', sentInput),
         h('div', { class: 'cell stack' }, h('span', { id: 'len-label' }, 'Session length'), seg),
         h('div', { class: 'cell stack' }, h('span', { id: 'goal-label' }, 'Daily goal'), goalSeg),
-      ]),
+      ],
+      'Sentences are Build a Sentence items. Each session saves up to 40% of its time for them.'),
 
     group('Backup', 'g-backup',
       [exportBtn, importBtn, fileInput],
@@ -205,7 +217,7 @@ export async function settingsScreen(ctx) {
     resetBox,
 
     h('p', { class: 'small muted', style: 'padding-bottom:calc(2rem + env(safe-area-inset-bottom, 0px))' },
-      `Lang ${ctx.version} · ${ctx.content.exam.title} (January 2026 format) · ${plural(ctx.content.cards.length, 'card', 'cards')}`),
+      `Lang ${ctx.version} · ${ctx.content.exam.title} (January 2026 format) · ${plural(ctx.content.vocab.length, 'card', 'cards')} · ${plural(ctx.content.sentences.length, 'sentence', 'sentences')}`),
   );
 }
 

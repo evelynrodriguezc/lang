@@ -1,14 +1,14 @@
 // "Keep going": lets the learner chain extra blocks on the same day.
 
-import { extraFor, BLOCK_SIZE, planVocabSession } from '../core/planner.js';
+import { extraFor, BLOCK_SIZE, planSession } from '../core/planner.js';
 
 export async function getExtra(ctx, today) {
   return extraFor((await ctx.store.get('kv', 'extra'))?.value, today);
 }
 
-/** Can another block be studied today? (false in the final week, or when every card is in progress) */
+/** Can another block be studied today? (false in the final week, or when nothing new is left) */
 export function canKeepGoing(ctx, today, extra) {
-  return planVocabSession(ctx.content.cards, ctx.states, today, ctx.settings, extra + BLOCK_SIZE).queue.length > 0;
+  return planSession(ctx.content, ctx.states, today, ctx.settings, extra + BLOCK_SIZE).queue.length > 0;
 }
 
 export async function addBlock(ctx, today) {

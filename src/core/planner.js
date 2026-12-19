@@ -42,6 +42,59 @@ export function planVocabSession(cards, states, today, settings, extraNew = 0) {
   };
 }
 
+export const SECONDS_PER_SENTENCE = { review: 25, fresh: 40 };
+/** Build a Sentence gets at most this share of a session when vocabulary also has work. */
+export const SENTENCE_SHARE = 0.4;
+
+/**
+ * Build a Sentence items for a session with `budget` seconds.
+ * Reviews first, then new items (own daily limit: settings.sentencesPerDay).
+ */
+export function planSentences(cards, states, today, settings, budget, extraNew = 0) {
+  const { reviews, fresh } = buildQueue(
+    cards, states, today,
+    { newPerDay: settings.sentencesPerDay + extraNew },
+    settings.examDay,
+  );
+  const pickedReviews = reviews.slice(0, Math.floor(budget / SECONDS_PER_SENTENCE.review));
+  const left = budget - pickedReviews.length * SECONDS_PER_SENTENCE.review;
+  const pickedFresh = fresh.slice(0, Math.max(0, Math.floor(left / SECONDS_PER_SENTENCE.fresh)));
+  return {
+    queue: [...pickedReviews, ...pickedFresh],
+    reviews: pickedReviews.length,
+    fresh: pickedFresh.length,
+    seconds: pickedReviews.length * SECONDS_PER_SENTENCE.review + pickedFresh.length * SECONDS_PER_SENTENCE.fresh,
+  };
+}
+
+/**
+ * Today's full session: vocabulary, then Build a Sentence.
+ * Sentences take up to SENTENCE_SHARE of the time (always at least one item
+ * when any is available); vocabulary gets the rest. If vocabulary has
+ * nothing to do, sentences may use the whole session.
+ * "Keep going" blocks add `extraNew` vocabulary cards and half as many sentences.
+ */
+export function planSession(content, states, today, settings, extraNew = 0) {
+  const budget = settings.sessionMinutes * 60;
+  const sentenceExtra = Math.ceil(extraNew / 2);
+  const vocabAlone = planVocabSession(content.vocab, states, today, settings, extraNew);
+  const share = vocabAlone.queue.length
+    ? Math.max(SECONDS_PER_SENTENCE.fresh, Math.floor(budget * SENTENCE_SHARE))
+    : budget;
+  const sentences = planSentences(content.sentences, states, today, settings, share, sentenceExtra);
+  const vocab = planVocabSession(content.vocab, states, today,
+    { ...settings, sessionMinutes: Math.max(0, budget - sentences.seconds) / 60 }, extraNew);
+  const vocabSeconds = vocab.reviews * SECONDS_PER_CARD.review + vocab.fresh * SECONDS_PER_CARD.fresh;
+  return {
+    queue: [...vocab.queue, ...sentences.queue],
+    vocab,
+    sentences,
+    vocabMinutes: vocab.queue.length ? Math.max(1, Math.round(vocabSeconds / 60)) : 0,
+    sentenceMinutes: sentences.queue.length ? Math.max(1, Math.round(sentences.seconds / 60)) : 0,
+    minutes: Math.max(1, Math.round((vocabSeconds + sentences.seconds) / 60)),
+  };
+}
+
 /** How many cards are due tomorrow (for the end-of-session line). */
 export function dueOn(states, day) {
   let n = 0;

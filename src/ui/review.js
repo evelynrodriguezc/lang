@@ -1,7 +1,8 @@
 import { h, setChildren, announce, focusHeading, plural } from './dom.js';
 import { grade as gradeCard, newState } from '../core/srs.js';
 import { ctestParts, checkCtest } from '../core/cards.js';
-import { planVocabSession, dueOn, tomorrow } from '../core/planner.js';
+import { planSession, dueOn, tomorrow } from '../core/planner.js';
+import { parseResponse, shuffledBank, checkSentence, fullSentence, PATTERNS } from '../core/sentences.js';
 import { createSession, current, answer, practiced, remaining, total, isResumable } from '../core/session.js';
 import { diffDays } from '../core/dates.js';
 import { getExtra, canKeepGoing, addBlock } from './blocks.js';
@@ -10,6 +11,7 @@ const TYPE_INFO = {
   meaning: { sec: 'v', disc: 'V', line: 'Meaning' },
   ctest: { sec: 'r', disc: 'R', line: 'Complete the Words' },
   family: { sec: 'v', disc: 'V', line: 'Word family' },
+  build: { sec: 'w', disc: 'W', line: 'Build a Sentence' },
 };
 
 export async function reviewScreen(ctx) {
@@ -17,7 +19,7 @@ export async function reviewScreen(ctx) {
   const extraNow = await getExtra(ctx, today);
   let session = (await ctx.store.get('kv', 'session'))?.value;
   if (!isResumable(session, today)) {
-    const plan = planVocabSession(ctx.content.cards, ctx.states, today, ctx.settings, await getExtra(ctx, today));
+    const plan = planSession(ctx.content, ctx.states, today, ctx.settings, await getExtra(ctx, today));
     session = createSession(plan.queue, today);
     await saveSession(ctx, session);
   }
@@ -44,7 +46,9 @@ export async function reviewScreen(ctx) {
     const after = gradeCard(before, g, today, { examDay: ctx.settings.examDay });
     ctx.states.set(card.id, after);
     await ctx.store.put('cards', after);
-    await ctx.store.put('log', { t: Date.now(), day: today, card: card.id, type: card.type, g, box: after.box });
+    const row = { t: Date.now(), day: today, card: card.id, type: card.type, g, box: after.box };
+    if (card.type === 'build') row.pattern = card.item.pattern;
+    await ctx.store.put('log', row);
     session = answer(session, g);
     await saveSession(ctx, session);
     show();
@@ -88,7 +92,7 @@ export async function reviewScreen(ctx) {
     });
     return h('div', { class: 'dock' },
       extra,
-      h('div', { class: `grades${buttons.length === 2 ? ' two' : ''}` }, buttons));
+      h('div', { class: `grades${buttons.length === 2 ? ' two' : buttons.length === 1 ? ' one' : ''}` }, buttons));
   }
 
   function keyHandler(map) {
@@ -106,6 +110,7 @@ export async function reviewScreen(ctx) {
   function cardView({ id, phase }) {
     const card = ctx.content.byId.get(id);
     if (card.type === 'ctest') return ctestView(card, phase);
+    if (card.type === 'build') return buildView(card, phase);
     return flipView(card, phase);
   }
 
@@ -228,6 +233,116 @@ export async function reviewScreen(ctx) {
     return [...header(card, phase), body, dock];
   }
 
+  function buildView(card, phase) {
+    const item = card.item;
+    const { parts, tiles } = parseResponse(item.response);
+    const bank = shuffledBank(item, `${today}|${phase}`);
+    const slots = Array(tiles.length).fill(null); // bank index placed in each blank
+    let locked = false;
+    let marks = null; // after a wrong answer: true/false per blank
+
+    const sentenceEl = h('p', { class: 'bubble me sentence', lang: 'en' });
+    const bankEl = h('div', { class: 'bank', role: 'group', 'aria-label': 'Word tiles' });
+    const verdict = h('p', { class: 'verdict', role: 'status' });
+    const back = h('div', { class: 'back', hidden: true });
+    const checkBtn = h('button', { class: 'primary', onclick: check, disabled: true }, 'Check');
+    const dock = h('div', { class: 'dock' },
+      checkBtn,
+      h('button', { class: 'link', style: 'justify-self:center', onclick: () => finish(true) }, "I don't know"));
+
+    const used = (i) => slots.includes(i);
+    function place(i) {
+      if (locked || used(i)) return;
+      const free = slots.indexOf(null);
+      if (free === -1) return;
+      slots[free] = i;
+      render(`${bank[i].text}, blank ${free + 1}`);
+    }
+    function unplace(slot) {
+      if (locked || slots[slot] === null) return;
+      const text = bank[slots[slot]].text;
+      slots[slot] = null;
+      render(`Removed ${text}`);
+    }
+    function undoLast() {
+      for (let k = slots.length - 1; k >= 0; k--) if (slots[k] !== null) return unplace(k);
+    }
+
+    function render(message) {
+      setChildren(sentenceEl, parts.map((p) => {
+        if (typeof p === 'string') return p;
+        const b = slots[p];
+        if (b === null) return h('span', { class: 'slot empty', role: 'img', 'aria-label': `blank ${p + 1}` });
+        return h('button', {
+          class: `slot${marks ? (marks[p] ? ' ok' : ' bad') : ''}`, type: 'button', disabled: locked,
+          'aria-label': `${bank[b].text}, blank ${p + 1}. Tap to remove.`,
+          onclick: () => unplace(p),
+        }, bank[b].text);
+      }));
+      setChildren(bankEl, bank.map((t, i) => h('button', {
+        class: 'tile', type: 'button',
+        disabled: locked || used(i),
+        'aria-hidden': used(i) ? 'true' : null,
+        onclick: () => place(i),
+      }, t.text)));
+      checkBtn.disabled = slots.includes(null);
+      if (message) announce(message);
+    }
+
+    function check() {
+      if (!slots.includes(null)) finish(false);
+    }
+
+    function finish(gaveUp) {
+      locked = true;
+      const answer = slots.map((b) => (b === null ? '' : bank[b].text));
+      const res = gaveUp ? { correct: false, usedDistractor: false } : checkSentence(item, answer);
+      if (!res.correct && !gaveUp) marks = answer.map((t, k) => t.trim().toLowerCase() === tiles[k].trim().toLowerCase());
+      render();
+      bankEl.hidden = true;
+      verdict.className = `verdict ${res.correct ? 'ok' : 'bad'}`;
+      setChildren(verdict,
+        h('span', { 'aria-hidden': 'true' }, res.correct ? '✓' : '✗'),
+        h('span', {}, res.correct ? 'Correct' : gaveUp ? 'Answer' : 'Not quite'));
+      setChildren(back,
+        h('p', { class: 'answer sentence', lang: 'en' },
+          parts.map((p) => (typeof p === 'string' ? p : h('ins', {}, tiles[p])))),
+        !res.correct && !gaveUp && h('p', { class: 'small muted' }, 'You wrote: ',
+          h('span', { lang: 'en' }, fullFrom(parts, answer))),
+        res.usedDistractor && h('p', { class: 'small' },
+          h('b', { lang: 'en' }, `“${item.distractor}”`), ' was the extra tile.'),
+        h('p', { class: 'small muted' }, PATTERNS[item.pattern] || item.pattern),
+        h('p', { class: 'note small', lang: 'es' }, item.note));
+      back.hidden = false;
+      announce(res.correct ? `Correct. ${fullSentence(item.response)}` : `The answer is: ${fullSentence(item.response)}`);
+      const opts = res.correct
+        ? { allowed: ['again', 'good', 'easy'], main: 'good' }
+        : { allowed: ['again'], main: 'again' };
+      dock.replaceWith(gradeButtons(card, phase, opts));
+      keyHandler(res.correct || phase === 'relearn'
+        ? gradeKeys(card, phase)
+        : { 1: () => onGrade(card, 'again'), Enter: () => onGrade(card, 'again') });
+    }
+
+    // iPad keyboard: 1–9 pick a tile, Backspace undoes, Enter checks.
+    const keys = { Backspace: undoLast, Enter: check };
+    bank.forEach((_, i) => { if (i < 9) keys[String(i + 1)] = () => place(i); });
+    keyHandler(keys);
+
+    render();
+    const body = h('div', { style: 'display:grid;gap:1rem' },
+      h('h1', { class: 'sr-only', 'data-focus': '' }, 'Build a sentence'),
+      h('p', { class: 'muted' }, item.distractor
+        ? 'Put the words in order to reply. One word is extra.'
+        : 'Put the words in order to reply.'),
+      h('p', { class: 'bubble them', lang: 'en' }, item.context),
+      sentenceEl,
+      bankEl,
+      verdict,
+      back);
+    return [...header(card, phase), body, dock];
+  }
+
   function summaryView() {
     const s = session.stats;
     const n = s.again + s.good + s.easy;
@@ -238,12 +353,12 @@ export async function reviewScreen(ctx) {
       h('div', { class: 'bar' },
         h('p', { class: 'eyebrow' }, 'Session complete'),
         h('button', { class: 'link', onclick: () => ctx.go('settings') }, 'Settings')),
-      h('h1', { class: 'title', 'data-focus': '' }, n ? 'Done for now' : 'No cards were due'),
+      h('h1', { class: 'title', 'data-focus': '' }, n ? 'Done for now' : 'Nothing was due'),
       n > 0 && h('div', { class: 'stats' },
-        h('div', {}, h('b', {}, String(n)), h('span', { class: 'small muted' }, 'cards')),
+        h('div', {}, h('b', {}, String(n)), h('span', { class: 'small muted' }, n === 1 ? 'item' : 'items')),
         h('div', {}, h('b', {}, `${pct}%`), h('span', { class: 'small muted' }, 'correct')),
         h('div', {}, h('b', {}, String(s.again)), h('span', { class: 'small muted' }, 'to review'))),
-      h('p', {}, next ? `${plural(next, 'card', 'cards')} due tomorrow.` : 'Nothing due tomorrow.'),
+      h('p', {}, next ? `${plural(next, 'item', 'items')} due tomorrow.` : 'Nothing due tomorrow.'),
       h('div', { class: 'dock' },
         canKeepGoing(ctx, today, extraNow) && h('button', { class: 'primary', onclick: () => addBlock(ctx, today) }, 'Keep going · another block'),
         h('button', { class: canKeepGoing(ctx, today, extraNow) ? 'btn' : 'primary', onclick: () => ctx.go('today') }, 'Back to Today')),
@@ -264,4 +379,8 @@ function highlight(sentence, word) {
   const m = re.exec(sentence);
   if (!m) return [sentence];
   return [sentence.slice(0, m.index), h('mark', {}, m[0]), sentence.slice(m.index + m[0].length)];
+}
+/** The learner's sentence: given text with their tiles in the slots. */
+function fullFrom(parts, answer) {
+  return parts.map((p) => (typeof p === 'string' ? p : answer[p] || '___')).join('');
 }

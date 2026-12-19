@@ -7,7 +7,7 @@ import { todayScreen } from './ui/today.js';
 import { reviewScreen } from './ui/review.js';
 import { settingsScreen } from './ui/settings.js';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 
 const root = document.getElementById('app');
 

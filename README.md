@@ -4,7 +4,7 @@ App personal para preparar el **TOEFL iBT** (formato vigente desde el 21 de ener
 
 La interfaz está **en inglés**, como inmersión. Las traducciones y las notas de falsos amigos están en español.
 
-Estado actual: **fase 1**, vocabulario académico con repetición espaciada.
+Estado actual: **fase 1** (vocabulario académico con repetición espaciada) y **Build a Sentence** de Writing.
 
 ---
 
@@ -71,6 +71,16 @@ Cuando cambies cualquier archivo:
 - **Con fecha de examen:** ningún repaso queda programado después del examen, y la última semana no entran tarjetas nuevas.
 - **Atajos en iPad con teclado:** Espacio muestra la respuesta; 1, 2 y 3 eligen Again, Good o Easy.
 
+### Build a Sentence
+
+- Ves lo que dice una persona y armas la respuesta tocando las fichas en orden. Toca una ficha ya puesta para quitarla.
+- **Siempre sobra una ficha:** es la trampa típica de hispanohablantes (does en una pregunta indirecta, will después de if, said me…).
+- Al revisar ves la oración correcta, qué fichas quedaron mal, el nombre del patrón y una explicación en español.
+- 72 oraciones en 12 patrones: preguntas indirectas, present perfect vs. pasado, present perfect continuo, past perfect, pasiva, condicionales, modales en pasado (should have…), estilo indirecto, futuro, gerundio o infinitivo, relativos y concordancia.
+- Usan el mismo sistema Leitner. Entran **6 nuevas por día** (ajustable en Settings) y se mezclan los patrones desde el primer día.
+- En cada sesión ocupan hasta el **40 % del tiempo**; el resto es vocabulario. Si no hay vocabulario pendiente, pueden ocupar toda la sesión.
+- Teclado: 1–9 eligen una ficha, Retroceso quita la última, Enter revisa.
+
 ## 6. El formato del examen (resumen)
 
 Fuente: *ETS, TOEFL iBT Test: 2026 Update — Test Blueprint and Specifications* y la tabla oficial de la escala 1–6.
@@ -107,6 +117,7 @@ Todo el contenido de práctica es **original** y vive en archivos JSON, separado
 exams/toefl-ibt-2026/
   exam.json                 secciones, tareas, escala, mazos de vocabulario
   vocab/academic-core.json  150 palabras académicas, 23 falsos amigos
+  writing/build-sentence.json  72 oraciones para Build a Sentence
 ```
 
 Cada palabra se ve así:
@@ -130,6 +141,21 @@ Reglas, que `npm run validate` revisa:
 - `word` aparece **exactamente una vez** en `example`, en la misma forma. Ahí se arma la tarjeta Complete the Words.
 - `def` no contiene la palabra.
 - `pos` es uno de `n.`, `v.`, `adj.`, `adv.`.
+
+Cada oración de Build a Sentence se ve así:
+
+```json
+{
+  "id": "iq-02",
+  "pattern": "indirect-question",
+  "context": "The seminar was moved again.",
+  "response": "Could you tell me [what time] [it] [starts] [now]?",
+  "distractor": "does",
+  "note": "Sin do/does en la pregunta indirecta: what time it starts…"
+}
+```
+
+Cada `[ficha]` se ordena; el resto ya viene escrito. `response` empieza con texto dado (si no, la mayúscula delataría la primera ficha), tiene de 3 a 8 fichas, y `distractor` no repite ninguna. Si otro orden también es correcto, agrégalo en `accept` como lista de fichas. Evita fichas que puedan moverse libremente (adverbios como already o never sueltos): júntalas con el verbo, por ejemplo `[had already]`.
 
 Para agregar un mazo nuevo, crea el archivo en `vocab/` y añádelo en `vocabDecks` de `exam.json` y en `PRECACHE` de `sw.js`.
 
@@ -179,6 +205,6 @@ Si se agrega retroalimentación con IA, por ejemplo para Writing, irá detrás d
 1. ✅ Vocabulario con repetición espaciada, sin conexión, instalable.
 2. Reading: Complete the Words, Read in Daily Life, Read an Academic Passage, con temporizador y explicación de cada respuesta.
 3. Speaking: Listen and Repeat (frases cada vez más largas, por bloques) y Take an Interview (plantillas para no quedarte en blanco), con grabación y rúbrica.
-4. Writing: Build a Sentence (tiempos verbales), Email y Academic Discussion, con temporizador, contador de palabras y rúbrica.
+4. Writing: ✅ Build a Sentence (tiempos verbales). Pendiente: Email y Academic Discussion, con temporizador, contador de palabras y rúbrica.
 5. Listening con audio pregenerado.
 6. Progreso por sección (como rango de banda) y un plan de "Today" completo, según tus resultados y la fecha del examen.
